@@ -48,7 +48,7 @@ test("theme switch toggles light mode and remembers it", async ({ page }) => {
 });
 
 test("all routes respond and unknown slugs 404", async ({ request }) => {
-  for (const path of ["./", "projects/", ...studies.map((p) => `projects/${p.slug}/`), "sitemap.xml", "robots.txt", "og-card.png", "icon.svg", ...projects.flatMap((p) => (p.documents ?? []).map((d) => d.href))]) {
+  for (const path of ["./", "projects/", ...studies.map((p) => `projects/${p.slug}/`), "sitemap.xml", "robots.txt", "og-image.png", "icon.svg", ...projects.flatMap((p) => (p.documents ?? []).map((d) => d.href))]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
   expect((await request.get("projects/does-not-exist/")).status()).toBe(404);
