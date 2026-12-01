@@ -188,7 +188,7 @@ test("home page has valid Person structured data", async ({ page }, info) => {
   expect(blocks).toHaveLength(1);
   const graph = JSON.parse(blocks[0])["@graph"];
   const person = graph.find((n: { "@type": string }) => n["@type"] === "Person");
-  expect(person).toMatchObject({ name: "Hoang Minh Nguyen", alternateName: "Minh Nguyen", givenName: "Hoang Minh", familyName: "Nguyen", url: `${SITE}/` });
+  expect(person).toMatchObject({ name: "Minh Nguyen", alternateName: "Hoang Minh Nguyen", givenName: "Hoang Minh", familyName: "Nguyen", url: `${SITE}/` });
   expect(person.sameAs).toEqual([profile.github, profile.linkedin]);
   expect(person.affiliation.name).toBe("DePaul University");
 });

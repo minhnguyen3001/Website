@@ -5,10 +5,10 @@ import { asset } from "@/lib/site";
 
 export const profile = {
   // Legal name (given names "Hoang Minh", family name "Nguyen"); "Minh Nguyen" is what people call me.
-  name: "Hoang Minh Nguyen",
+  name: "Minh Nguyen", // shown on the site
   givenName: "Hoang Minh",
   familyName: "Nguyen",
-  shortName: "Minh Nguyen",
+  fullName: "Hoang Minh Nguyen", // legal name: structured data and meta description, for search
   role: "Computer Science student at DePaul University",
   email: "MNGUYE93@depaul.edu",
   github: "https://github.com/minhnguyen3001",

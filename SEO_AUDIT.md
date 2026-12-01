@@ -33,16 +33,16 @@ Checked and already fine: every page had a unique title and a meta description; 
 
 ## Changes
 
-- **Identity.** `profile.name` is now **Hoang Minh Nguyen** (with `givenName`, `familyName`, and `shortName: "Minh Nguyen"`), used in the home heading, header, footer, titles, metadata, structured data and the link-preview image.
-- **Titles.** Home: `Hoang Minh Nguyen: Computer Science, DePaul University`. Other pages: `<page> | Hoang Minh Nguyen` (all unique).
+- **Identity.** The site shows **Minh Nguyen** (header, heading, footer, titles, link previews). The legal name **Hoang Minh Nguyen** is in the Person structured data (`alternateName`, `givenName` "Hoang Minh", `familyName` "Nguyen") and in the home and projects meta descriptions, so searches for either form match.
+- **Titles.** Home: `Minh Nguyen: Computer Science, DePaul University`. Other pages: `<page> | Minh Nguyen` (all unique).
   This replaces the earlier "name only" browser-tab title, because a descriptive title is a stronger search signal.
 - **Descriptions.** Home and `/projects/` rewritten to state, accurately, who you are (DePaul computer science student, data science minor, Chicago) and the areas of your work (AI, machine learning, data science, software engineering, research). Project pages keep their plain-language summaries.
 - **Canonical URLs** on every page, absolute, with the `/Website/` prefix and trailing slash, matching the sitemap exactly.
 - **Robots meta** `index, follow` set explicitly.
 - **Open Graph and Twitter/X.** Home is `og:type=profile` (with first and last name); every page now has its own `og:url`, title, description and image (2400×1260 preview with the logo, full name and address). Shared fields (site name, type, locale, default image) live in `src/lib/og.ts`, because Next.js replaces rather than merges a page's Open Graph with the layout's; without this, `/projects/` had no share image.
-- **Structured data (JSON-LD) on the home page.** `Person`: name, alternateName "Minh Nguyen", given and family name, site URL, photo, email, description, affiliation DePaul University, home location Chicago, knowsAbout (computer science, AI, machine learning, data science, software engineering, data visualization), and `sameAs` for GitHub and LinkedIn. `WebSite`: links to the Person as author. Everything comes from the resume and verified profiles; robotics is left out of `knowsAbout` because it is an interest, not yet documented work.
+- **Structured data (JSON-LD) on the home page.** `Person`: name "Minh Nguyen", alternateName "Hoang Minh Nguyen", given and family name, site URL, photo, email, description, affiliation DePaul University, home location Chicago, knowsAbout (computer science, AI, machine learning, data science, software engineering, data visualization), and `sameAs` for GitHub and LinkedIn. `WebSite`: links to the Person as author. Everything comes from the resume and verified profiles; robotics is left out of `knowsAbout` because it is an interest, not yet documented work.
 - **Headings.** `/projects/` now has one `<h1>` ("All projects"); every page has exactly one `<h1>`.
-- **Alt text.** Portrait: "Hoang Minh Nguyen, computer science student at DePaul University".
+- **Alt text.** Portrait: "Minh Nguyen, computer science student at DePaul University".
 - **Wording.** Skills label "AI and machine learning" is now "Artificial intelligence and machine learning", which is accurate and matches the search term.
 
 Not changed on purpose: the removed intro sentence and About section stay removed (your earlier request), so the home page keeps its compact layout; your keywords already appear naturally in Education, Research, Experience, Skills and the project cards.
@@ -51,7 +51,7 @@ Not changed on purpose: the removed intro sentence and About section stay remove
 
 Automated (Playwright, run against the exact GitHub Pages build under `/Website/`), all passing:
 
-- Every page: title contains the full name, titles are unique, description present, exactly one `<h1>`, canonical equals the page's own public URL, `og:url` equals canonical, no `noindex`, every image has `alt`.
+- Every page: title contains the name, titles are unique, description present, exactly one `<h1>`, canonical equals the page's own public URL, `og:url` equals canonical, no `noindex`, every image has `alt`.
 - Home JSON-LD parses and contains the Person with the right names, `sameAs` (GitHub, LinkedIn) and DePaul affiliation.
 - Every sitemap URL is a real page that returns 200, and the sitemap lists exactly the canonical pages.
 - Every internal link on the home and projects pages returns 200.

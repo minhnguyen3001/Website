@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { Section } from "@/components/Section";
 import { TechMap } from "@/components/TechMap";
+import { profile } from "@/data/profile";
 import { ogBase } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description,
   alternates: { canonical: `${siteUrl}/projects/` },
-  openGraph: { ...ogBase, title: "Projects | Hoang Minh Nguyen", description, url: `${siteUrl}/projects/` },
+  openGraph: { ...ogBase, title: `Projects | ${profile.name}`, description, url: `${siteUrl}/projects/` },
 };
 
 export default function ProjectsPage() {
