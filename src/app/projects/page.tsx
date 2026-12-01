@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { Section } from "@/components/Section";
 import { TechMap } from "@/components/TechMap";
+import { ogBase } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
+
+const description =
+  "All projects by Hoang Minh Nguyen, computer science student at DePaul University: artificial intelligence, machine learning, data science, simulation, software engineering and research.";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "All projects by Hoang Minh Nguyen, computer science student at DePaul University: artificial intelligence, machine learning, data science, simulation, software engineering and research.",
+  description,
   alternates: { canonical: `${siteUrl}/projects/` },
-  openGraph: { title: "Projects | Hoang Minh Nguyen", url: `${siteUrl}/projects/` },
+  openGraph: { ...ogBase, title: "Projects | Hoang Minh Nguyen", description, url: `${siteUrl}/projects/` },
 };
 
 export default function ProjectsPage() {

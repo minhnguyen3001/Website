@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { themeScript } from "@/components/ThemeToggle";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { profile } from "@/data/profile";
+import { ogBase } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: profile.name, url: `${siteUrl}/` }],
   robots: { index: true, follow: true },
-  openGraph: { type: "profile", firstName: profile.givenName, lastName: profile.familyName, siteName: profile.name, title, description, url: `${siteUrl}/`, images: [{ url: `${siteUrl}/og-preview.png`, width: 2400, height: 1260, alt: profile.name }] },
+  openGraph: { ...ogBase, type: "profile", firstName: profile.givenName, lastName: profile.familyName, title, description, url: `${siteUrl}/` },
   twitter: { card: "summary_large_image" },
 };
 

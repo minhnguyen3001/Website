@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectDetails } from "@/components/ProjectDetails";
 import { getProject, projects } from "@/data/projects";
+import { ogBase } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
 
 // Shareable page for each project; the same content opens in a window from the project cards.
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
     title: p.title,
     description: p.plain,
     alternates: { canonical: `${siteUrl}/projects/${p.slug}/` },
-    openGraph: { title: `${p.title}: ${p.tagline}`, description: p.plain, url: `${siteUrl}/projects/${p.slug}/`, images: [p.media ? `${new URL(siteUrl).origin}${p.media.src}` : `${siteUrl}/og-preview.png`] },
+    openGraph: { ...ogBase, title: `${p.title}: ${p.tagline}`, description: p.plain, url: `${siteUrl}/projects/${p.slug}/`, images: p.media ? [`${new URL(siteUrl).origin}${p.media.src}`] : ogBase.images },
   };
 }
 

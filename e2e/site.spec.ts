@@ -173,6 +173,8 @@ test("every page has title, description, one h1, self canonical and no noindex",
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical, path).toBe(`${SITE}/${path === "./" ? "" : path}`);
     expect(await page.locator('meta[property="og:url"]').getAttribute("content"), path).toBe(canonical);
+    for (const tag of ["og:title", "og:description", "og:image", "og:site_name", "og:type"])
+      expect(await page.locator(`meta[property="${tag}"]`).getAttribute("content"), `${path} ${tag}`).toBeTruthy();
     expect(await page.locator('meta[name="robots"]').getAttribute("content"), path).not.toContain("noindex");
     for (const img of await page.locator("img").all()) expect(await img.getAttribute("alt"), path).not.toBeNull();
   }
