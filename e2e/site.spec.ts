@@ -4,7 +4,7 @@ import { profile } from "../src/data/profile";
 import { categories, projects } from "../src/data/projects";
 
 const studies = projects.filter((p) => p.study);
-const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024;
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -23,7 +23,7 @@ test("home renders every section without errors", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.name);
   await expect(page.getByRole("img", { name: `Portrait of ${profile.name}` })).toBeVisible();
-  for (const id of ["projects", "research", "experience", "about", "contact"]) {
+  for (const id of ["projects", "research", "experience", "education", "stack", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   await noHorizontalOverflow(page);

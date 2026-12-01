@@ -14,12 +14,6 @@ export const profile = {
   location: "Chicago, IL",
 };
 
-export const about = [
-  "I'm a computer science student at DePaul University with a minor in data science, graduating in June 2027. Much of my work so far has been research: three years in DePaul's Visual Informatics and Data Analytics (VIDA) group, and most of 2025 as one of five undergraduates in the Motorola Solutions Foundation Scholars Program.",
-  "That work pulled me toward two things. The first is data that doesn't arrive clean: sparse clinical notes, unbalanced samples, statistics that look decisive until you check the sample size. The second is systems with many moving parts, like an authentication layer shared by several services, or a city simulation where thousands of agents route through real streets.",
-  "I care about the unglamorous parts of engineering: tests, clear data models, and writing down what a result does not show. Next, I want to work where machine learning meets systems that act in the world: simulation, autonomy and robotics.",
-];
-
 export type Role = {
   title: string;
   org: string;
@@ -171,6 +165,8 @@ export const skills: { group: string; items: string[] }[] = [
     group: "Software engineering",
     items: ["Django", "Django REST Framework", "JWT auth", "React", "Vite", "Web Workers", "Playwright"],
   },
-  { group: "Data stores", items: ["SQLite", "MongoDB", "SQL databases"] },
-  { group: "Tools and platforms", items: ["Git and GitHub", "GitHub Actions", "Linux", "UTM", "Raspberry Pi", "Excel"] },
+  {
+    group: "Databases and tools",
+    items: ["SQLite", "MongoDB", "Git and GitHub", "GitHub Actions", "Linux", "UTM", "Raspberry Pi", "Excel"],
+  },
 ];

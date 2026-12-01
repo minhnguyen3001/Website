@@ -10,7 +10,8 @@ const NAV = [
   { id: "projects", label: "Projects" },
   { id: "research", label: "Research" },
   { id: "experience", label: "Experience" },
-  { id: "about", label: "About" },
+  { id: "education", label: "Education" },
+  { id: "stack", label: "Tech stack" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -67,16 +68,16 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-[78rem] items-center justify-between px-6 sm:px-10 lg:px-16">
-        <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-center gap-3 whitespace-nowrap font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
           <Monogram className="size-8" />
           {profile.name}
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 whitespace-nowrap lg:flex">
           {NAV.map((n) => navLink(n))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="text-haze transition-colors hover:text-ink">
             <GitHubIcon />
           </a>
@@ -94,7 +95,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="-mr-2 p-2 text-ink md:hidden"
+          className="-mr-2 p-2 text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -105,7 +106,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-night px-5 pb-10 pt-4 md:hidden">
+        <div id="mobile-nav" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-night px-5 pb-10 pt-4 lg:hidden">
           <nav aria-label="Primary mobile">{NAV.map((n) => navLink(n, true))}</nav>
           <div className="mt-8 flex flex-col gap-4 border-t border-rule pt-8 text-haze">
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">

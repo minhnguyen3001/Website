@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { ProjectGrid } from "@/components/ProjectCard";
 import { Section, Tags } from "@/components/Section";
-import { about, education, experience, profile, research, skills } from "@/data/profile";
+import { education, experience, profile, research, skills } from "@/data/profile";
 import { featured, projects } from "@/data/projects";
 
 const bullet = "relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:size-1 before:rounded-full before:bg-haze";
@@ -121,36 +121,46 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section id="about" title="About">
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
-          <div className="max-w-[40rem] space-y-6 text-lg leading-relaxed text-ink/90">
-            {about.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+      <Section id="education" title="Education">
+        <article className="rounded-2xl border border-rule p-6 leading-relaxed sm:p-9">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-xl font-semibold text-ink">{education.school}</h3>
+            <p className="text-haze">{education.graduation}</p>
           </div>
-          <div className="space-y-12">
+          <p className="mt-1 text-ink/90">
+            {education.degree}, {education.minor.toLowerCase()}
+          </p>
+          <p className="text-haze">
+            {education.place}. {education.honors.join(", ")}.
+          </p>
+          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h3 className="text-lg font-semibold text-ink">{education.school}</h3>
-              <p className="text-ink/90">
-                {education.degree}, {education.minor.toLowerCase()}
-              </p>
-              <p className="text-haze">
-                {education.graduation}. {education.honors.join(", ")}. Member of {education.activities.map((a) => a.name).join(", ")}.
-              </p>
-              <details className="mt-3">
-                <summary className="cursor-pointer text-ink marker:text-sodium">Relevant coursework</summary>
-                <Tags items={education.coursework} className="mt-3" />
-              </details>
+              <h4 className="font-medium text-ink">Relevant coursework</h4>
+              <Tags items={education.coursework} className="mt-4" />
             </div>
-            <dl className="space-y-5">
-              {skills.map((s) => (
-                <div key={s.group} className="grid gap-2 sm:grid-cols-[11rem_1fr]">
-                  <dt className="text-ink">{s.group}</dt>
-                  <dd className="text-haze">{s.items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
+            <div>
+              <h4 className="font-medium text-ink">Activities</h4>
+              <ul className="mt-4 space-y-3">
+                {education.activities.map((a) => (
+                  <li key={a.name}>
+                    <span className="text-ink">{a.name}</span>
+                    <span className="text-haze">: {a.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+        </article>
+      </Section>
+
+      <Section id="stack" title="Tech stack" intro="Languages and tools I have used in coursework, research and projects.">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {skills.map((s) => (
+            <div key={s.group} className="rounded-2xl border border-rule p-6 sm:p-8">
+              <h3 className="font-medium text-ink">{s.group}</h3>
+              <Tags items={s.items} className="mt-4" />
+            </div>
+          ))}
         </div>
       </Section>
 
