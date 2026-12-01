@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #070d1a;
+  --color-deep: #0e1628;
+  --color-rule: #1f2c45;
+  --color-ink: #e7ebf3;
+  --color-haze: #8d99b0;
+  --color-sodium: #f2b25c;
+  --color-contour: #23365c;
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3rem, 2rem + 5vw, 6.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sodium);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sodium);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Underlined text links: the only link treatment in body copy. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-sodium) 55%, transparent);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 150ms, color 150ms;
+}
+.link:hover {
+  color: var(--color-sodium);
+  text-decoration-color: var(--color-sodium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
