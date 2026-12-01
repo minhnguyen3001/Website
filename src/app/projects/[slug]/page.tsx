@@ -53,7 +53,7 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
   const next = withStudy[(idx + 1) % withStudy.length];
 
   return (
-    <article className="mx-auto max-w-[90rem] px-5 pb-24 pt-32 sm:px-8 lg:px-12">
+    <article className="mx-auto max-w-[78rem] px-6 pb-24 pt-32 sm:px-10 lg:px-16">
       <Link href="/projects" className="link text-sm text-haze">
         All projects
       </Link>

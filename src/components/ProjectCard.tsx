@@ -67,7 +67,7 @@ export function Facts({ p }: { p: Project }) {
 export function ProjectCard({ p }: { p: Project }) {
   return (
     <article
-      className={`group relative flex h-full flex-col rounded-2xl border border-rule bg-deep/60 p-5 transition-colors sm:p-7 ${
+      className={`group relative flex h-full flex-col rounded-2xl border border-rule bg-deep/60 p-6 leading-relaxed transition-colors sm:p-9 ${
         p.study ? "focus-within:border-sodium hover:border-sodium/60 hover:bg-deep" : ""
       }`}
     >
@@ -89,11 +89,11 @@ export function ProjectCard({ p }: { p: Project }) {
           )}
         </h3>
       </div>
-      <p className="mt-5 text-haze">{p.plain}</p>
-      <div className="mt-6">
+      <p className="mt-6 text-haze">{p.plain}</p>
+      <div className="mt-8">
         <Facts p={p} />
       </div>
-      <div className="mt-auto pt-7">
+      <div className="mt-auto pt-9">
         <Tags items={p.tags} />
         {!p.study && <p className="mt-4 text-sm text-haze/80">From my resume. No public code or detail page yet.</p>}
       </div>
@@ -103,7 +103,7 @@ export function ProjectCard({ p }: { p: Project }) {
 
 export function ProjectGrid({ items }: { items: Project[] }) {
   return (
-    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
       {items.map((p) => (
         <ProjectCard key={p.slug} p={p} />
       ))}

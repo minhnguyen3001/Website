@@ -5,10 +5,7 @@ export const profile = {
   name: "Minh Nguyen",
   fullName: "Hoang Minh Nguyen",
   role: "Computer Science student at DePaul University",
-  headline: "Building intelligent systems.",
-  subhead:
-    "I study computer science and data science at DePaul University, do undergraduate research in data and visualization, and build software that models how real systems behave, from health outcomes to whole cities.",
-  interests: ["AI and machine learning", "simulation and intelligent systems", "robotics", "data science"],
+  intro: "Computer science and data science student at DePaul University. I do research in data and visualization and build intelligent systems, from health-outcome models to a real-world city simulator.",
   email: "MNGUYE93@depaul.edu",
   github: "https://github.com/minhnguyen3001",
   githubHandle: "minhnguyen3001",
@@ -33,31 +30,20 @@ export type Role = {
   tools: string[];
 };
 
+// Chronological: oldest first.
 export const experience: Role[] = [
   {
-    title: "Audit Intern",
-    org: "BDO",
-    place: "Ho Chi Minh City, Vietnam",
-    start: "Jul 2026",
-    end: "Sept 2026",
-    points: [
-      "Performed audit testing by cross-checking physical and digital records, reviewing vouchers and journal entries, recalculating account balances and supporting bank reconciliations.",
-      "Analyzed financial statement accounts and audit schedules, including FAR/PAR, balance sheet and income statement accounts, inventory records, finance costs, overhead and tax charges.",
-      "Documented Risk of Material Misstatement (RMM), consolidated inventory stock-count sheets, and assisted senior auditors in client meetings, including IT audit work.",
-    ],
-    tools: ["Excel", "Microsoft Office"],
-  },
-  {
-    title: "Research Assistant, Motorola Solutions Foundation Scholars Program",
+    title: "Research Group Member, VIDA Lab",
     org: "DePaul University",
     place: "Chicago, IL",
-    start: "Jan 2025",
-    end: "Nov 2025",
+    start: "Sept 2023",
+    end: "Sept 2026",
     points: [
-      "Selected as one of five undergraduate researchers in a program run by the DePaul Center for Data Science and the Motorola Solutions Foundation.",
-      "Studied whether Community Health Worker notes improve 30-day emergency department readmission prediction; presented a poster at CAURS 2025.",
+      "Designed and implemented a JWT authentication and authorization server in Django and Django REST Framework: token issuance, validation, expiry and protected API access across platform components.",
+      "Built and validated login, token-refresh and unauthorized-access flows, stored credentials securely in SQLite, and integrated JWT middleware into a trame-based machine learning visualization platform.",
+      "Engineered token-based access control and session isolation for concurrent users, secure inter-service communication, and private modules behind authenticated proxies.",
     ],
-    tools: ["Python", "pandas", "Jupyter", "LLMs"],
+    tools: ["Python", "Django", "Django REST Framework", "JWT", "SQLite", "trame", "VTK"],
   },
   {
     title: "Class Grader",
@@ -72,17 +58,29 @@ export const experience: Role[] = [
     tools: ["R", "SAS"],
   },
   {
-    title: "Research Group Member, VIDA Lab",
+    title: "Research Assistant, Motorola Solutions Foundation Scholars Program",
     org: "DePaul University",
     place: "Chicago, IL",
-    start: "Sept 2023",
+    start: "Jan 2025",
+    end: "Nov 2025",
+    points: [
+      "Selected as one of five undergraduate researchers in a program run by the DePaul Center for Data Science and the Motorola Solutions Foundation.",
+      "Studied whether Community Health Worker notes improve 30-day emergency department readmission prediction; presented a poster at CAURS 2025.",
+    ],
+    tools: ["Python", "pandas", "Jupyter", "LLMs"],
+  },
+  {
+    title: "Audit Intern",
+    org: "BDO",
+    place: "Ho Chi Minh City, Vietnam",
+    start: "Jul 2026",
     end: "Sept 2026",
     points: [
-      "Designed and implemented a JWT authentication and authorization server in Django and Django REST Framework: token issuance, validation, expiry and protected API access across platform components.",
-      "Built and validated login, token-refresh and unauthorized-access flows, stored credentials securely in SQLite, and integrated JWT middleware into a trame-based machine learning visualization platform.",
-      "Engineered token-based access control and session isolation for concurrent users, secure inter-service communication, and private modules behind authenticated proxies.",
+      "Performed audit testing by cross-checking physical and digital records, reviewing vouchers and journal entries, recalculating account balances and supporting bank reconciliations.",
+      "Analyzed financial statement accounts and audit schedules, including FAR/PAR, balance sheet and income statement accounts, inventory records, finance costs, overhead and tax charges.",
+      "Documented Risk of Material Misstatement (RMM), consolidated inventory stock-count sheets, and assisted senior auditors in client meetings, including IT audit work.",
     ],
-    tools: ["Python", "Django", "Django REST Framework", "JWT", "SQLite", "trame", "VTK"],
+    tools: ["Excel", "Microsoft Office"],
   },
 ];
 

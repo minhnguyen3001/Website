@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
-import { CloseIcon, GitHubIcon, LinkedInIcon, MenuIcon } from "./icons";
+import { CloseIcon, GitHubIcon, LinkedInIcon, MenuIcon, Monogram } from "./icons";
 
 const NAV = [
   { id: "projects", label: "Projects" },
@@ -66,8 +66,9 @@ export function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-deep focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <Link href="/" className="font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex h-16 max-w-[78rem] items-center justify-between px-6 sm:px-10 lg:px-16">
+        <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
+          <Monogram className="size-8" />
           {profile.name}
         </Link>
 

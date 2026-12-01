@@ -13,7 +13,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${profile.name}: building intelligent systems`, template: `%s | ${profile.name}` },
+  title: { default: profile.name, template: `%s | ${profile.name}` },
   description,
   authors: [{ name: profile.fullName, url: profile.github }],
   openGraph: { type: "website", siteName: profile.name, title: `${profile.name}: building intelligent systems`, description, url: "/" },
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="border-t border-rule">
-          <div className="mx-auto flex max-w-[90rem] flex-col gap-6 px-5 py-10 text-sm text-haze sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <div className="mx-auto flex max-w-[78rem] flex-col gap-6 px-6 py-10 text-sm text-haze sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
             <p>
               {profile.fullName}, {profile.location}
             </p>

@@ -14,7 +14,15 @@ export const LinkedInIcon = ({ className }: P) => (
   </svg>
 );
 
-const Stroke = ({ d, className }: P & { d: string }) => (
+// "MN" monogram; same drawing as src/app/icon.svg.
+export const Monogram = ({ className }: P) => (
+  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden focusable={false} className={className}>
+    <rect width="32" height="32" rx="7" fill="#0e1628" stroke="#1f2c45" />
+    <path d="M5 22V10l5 7 5-7v12M18.5 22V10l8.5 12V10" fill="none" stroke="#f2b25c" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Stroke =({ d, className }: P & { d: string }) => (
   <svg {...base} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d={d} />
   </svg>

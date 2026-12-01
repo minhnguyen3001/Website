@@ -21,7 +21,8 @@ async function noHorizontalOverflow(page: Page) {
 test("home renders every section without errors", async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.headline);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.name);
+  await expect(page.getByRole("img", { name: `Portrait of ${profile.name}` })).toBeVisible();
   for (const id of ["projects", "research", "experience", "about", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
@@ -67,7 +68,7 @@ test("resume is served as a PDF and the button downloads it", async ({ page, req
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("application/pdf");
   await page.goto("/");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download resume" }).click()]);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("main").getByRole("link", { name: "Resume", exact: true }).click()]);
   expect(download.suggestedFilename()).toBe("Minh_Nguyen_Resume.pdf");
 });
 
@@ -128,19 +129,6 @@ test("contact form validates and composes the email", async ({ page, context, br
   expect(mailtoHref(" Ada ", "Hi Minh & team")).toBe(
     `mailto:${profile.email}?subject=Hello%20from%20Ada&body=Hi%20Minh%20%26%20team`,
   );
-});
-
-test("reduced motion still draws the hero", async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: "reduce" });
-  const page = await ctx.newPage();
-  await page.goto("/");
-  const painted = await page.locator("canvas").evaluate((c: HTMLCanvasElement) => {
-    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
-    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
-    return false;
-  });
-  expect(painted).toBe(true);
-  await ctx.close();
 });
 
 for (const width of [390, 768, 1280, 1680]) {
