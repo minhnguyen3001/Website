@@ -24,32 +24,20 @@ export type Role = {
   tools: string[];
 };
 
-// Chronological: oldest first.
+// Most recent first.
 export const experience: Role[] = [
   {
-    title: "Research Group Member, VIDA Lab",
-    org: "DePaul University",
-    place: "Chicago, IL",
-    start: "Sept 2023",
+    title: "Audit Intern",
+    org: "BDO",
+    place: "Ho Chi Minh City, Vietnam",
+    start: "Jul 2026",
     end: "Sept 2026",
     points: [
-      "Designed and implemented a JWT authentication and authorization server in Django and Django REST Framework: token issuance, validation, expiry and protected API access across platform components.",
-      "Built and validated login, token-refresh and unauthorized-access flows, stored credentials securely in SQLite, and integrated JWT middleware into a trame-based machine learning visualization platform.",
-      "Engineered token-based access control and session isolation for concurrent users, secure inter-service communication, and private modules behind authenticated proxies.",
+      "Performed audit testing by cross-checking physical and digital records, reviewing vouchers and journal entries, recalculating account balances and supporting bank reconciliations.",
+      "Analyzed financial statement accounts and audit schedules, including FAR/PAR, balance sheet and income statement accounts, inventory records, finance costs, overhead and tax charges.",
+      "Documented Risk of Material Misstatement (RMM), consolidated inventory stock-count sheets, and assisted senior auditors in client meetings, including IT audit work.",
     ],
-    tools: ["Python", "Django", "Django REST Framework", "JWT", "SQLite", "trame", "VTK"],
-  },
-  {
-    title: "Class Grader",
-    org: "DePaul University",
-    place: "Chicago, IL",
-    start: "Sept 2024",
-    end: "Present",
-    points: [
-      "Grade and give detailed feedback on data analysis assignments in R and SAS, working closely with the course instructor.",
-      "Evaluate work on multiple regression, correlation, model building and validation, ANOVA, logistic regression and regularized regression.",
-    ],
-    tools: ["R", "SAS"],
+    tools: ["Excel", "Microsoft Office"],
   },
   {
     title: "Research Assistant, Motorola Solutions Foundation Scholars Program",
@@ -64,17 +52,29 @@ export const experience: Role[] = [
     tools: ["Python", "pandas", "Jupyter", "LLMs"],
   },
   {
-    title: "Audit Intern",
-    org: "BDO",
-    place: "Ho Chi Minh City, Vietnam",
-    start: "Jul 2026",
+    title: "Class Grader",
+    org: "DePaul University",
+    place: "Chicago, IL",
+    start: "Sept 2024",
+    end: "Present",
+    points: [
+      "Grade and give detailed feedback on data analysis assignments in R and SAS, working closely with the course instructor.",
+      "Evaluate work on multiple regression, correlation, model building and validation, ANOVA, logistic regression and regularized regression.",
+    ],
+    tools: ["R", "SAS"],
+  },
+  {
+    title: "Research Group Member, VIDA Lab",
+    org: "DePaul University",
+    place: "Chicago, IL",
+    start: "Sept 2023",
     end: "Sept 2026",
     points: [
-      "Performed audit testing by cross-checking physical and digital records, reviewing vouchers and journal entries, recalculating account balances and supporting bank reconciliations.",
-      "Analyzed financial statement accounts and audit schedules, including FAR/PAR, balance sheet and income statement accounts, inventory records, finance costs, overhead and tax charges.",
-      "Documented Risk of Material Misstatement (RMM), consolidated inventory stock-count sheets, and assisted senior auditors in client meetings, including IT audit work.",
+      "Designed and implemented a JWT authentication and authorization server in Django and Django REST Framework: token issuance, validation, expiry and protected API access across platform components.",
+      "Built and validated login, token-refresh and unauthorized-access flows, stored credentials securely in SQLite, and integrated JWT middleware into a trame-based machine learning visualization platform.",
+      "Engineered token-based access control and session isolation for concurrent users, secure inter-service communication, and private modules behind authenticated proxies.",
     ],
-    tools: ["Excel", "Microsoft Office"],
+    tools: ["Python", "Django", "Django REST Framework", "JWT", "SQLite", "trame", "VTK"],
   },
 ];
 
