@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { mailtoHref } from "../src/components/ContactForm";
 import { profile } from "../src/data/profile";
 import { categories, projects } from "../src/data/projects";
 
@@ -23,7 +22,7 @@ test("home renders every section without errors", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.name);
   await expect(page.getByRole("img", { name: `Portrait of ${profile.name}` })).toBeVisible();
-  for (const id of ["projects", "research", "experience", "education", "stack", "contact"]) {
+  for (const id of ["projects", "research", "experience", "education", "stack"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   await noHorizontalOverflow(page);
@@ -60,8 +59,8 @@ test("case studies render with working repo and demo links", async ({ page }) =>
   for (const p of studies) {
     await page.goto(`/projects/${p.slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
-    if (p.repo) await expect(page.getByRole("link", { name: "Source on GitHub" })).toHaveAttribute("href", p.repo);
-    if (p.demo) await expect(page.getByRole("link", { name: /Open live demo/ })).toHaveAttribute("href", p.demo);
+    if (p.repo) await expect(page.locator("main").getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", p.repo);
+    if (p.demo) await expect(page.getByRole("link", { name: /Live demo/ })).toHaveAttribute("href", p.demo);
     await noHorizontalOverflow(page);
   }
   expect(errors).toEqual([]);
@@ -71,7 +70,7 @@ test("social links point at the right profiles and open safely", async ({ page }
   await page.goto("/");
   const links = page.locator('a[href*="github.com"], a[href*="linkedin.com"]');
   const n = await links.count();
-  expect(n).toBeGreaterThanOrEqual(8);
+  expect(n).toBeGreaterThanOrEqual(6);
   for (let i = 0; i < n; i++) {
     const a = links.nth(i);
     const href = (await a.getAttribute("href"))!;
@@ -116,13 +115,23 @@ test("project filter shows only the chosen category", async ({ page }) => {
   }
 });
 
-test("clicking a project card opens its details", async ({ page }) => {
+test("clicking a project card opens its details in a window", async ({ page }) => {
   await page.goto("/");
   const card = page.locator("#projects article").first();
-  await expect(card.locator("table, ul").first()).toBeVisible();
   await card.click({ position: { x: 40, y: 220 } });
-  await expect(page).toHaveURL(/\/projects\/ptah$/);
-  await expect(page.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Ptah" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(dialog.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(dialog.locator("video")).toHaveAttribute("src", "/projects/ptah.webm");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  await page.getByRole("button", { name: "Project details" }).first().click();
+  const research = page.getByRole("dialog", { name: "Health-worker notes and ER readmissions" });
+  await expect(research.getByRole("img", { name: /Research poster/ })).toBeVisible();
+  await research.getByRole("button", { name: "Close project details" }).click();
+  await expect(research).toBeHidden();
 });
 
 test("technical map highlights what a project connects to", async ({ page }) => {
@@ -132,21 +141,6 @@ test("technical map highlights what a project connects to", async ({ page }) => 
   await expect(map.getByRole("button", { name: "Ptah", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(map.getByRole("button", { name: "TypeScript", exact: true })).toHaveClass(/border-sodium/);
   await expect(map.getByRole("button", { name: "Raspberry Pi", exact: true })).toHaveClass(/opacity-35/);
-});
-
-test("contact form validates and composes the email", async ({ page, context, browserName }) => {
-  await page.goto("/#contact");
-  await page.getByRole("button", { name: "Open in email app" }).click();
-  await expect(page.locator("#c-help")).toContainText("Write a message first");
-  if (browserName === "chromium") {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.getByRole("button", { name: "Copy email address" }).click();
-    await expect(page.getByText("Email copied")).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(profile.email);
-  }
-  expect(mailtoHref(" Ada ", "Hi Minh & team")).toBe(
-    `mailto:${profile.email}?subject=Hello%20from%20Ada&body=Hi%20Minh%20%26%20team`,
-  );
 });
 
 for (const width of [390, 768, 1280, 1680]) {

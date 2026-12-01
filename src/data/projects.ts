@@ -22,7 +22,8 @@ export type Project = {
   tech: string[];
   repo?: string;
   demo?: string;
-  thumbnail?: { src: string; alt: string };
+  /** Image (or poster frame) shown in the project window; `video` makes it a silent looping clip. */
+  media?: { src: string; alt: string; caption: string; width: number; height: number; video?: string };
   /** Card content, written for readers with no technical background. */
   icon: "city" | "health" | "chart3d" | "agent" | "stocks" | "bike" | "plant";
   plain: string;
@@ -68,7 +69,14 @@ export const projects: Project[] = [
     tech: ["TypeScript", "React", "three.js / WebGL2", "Web Workers", "Vite", "OpenStreetMap", "Playwright", "GitHub Actions"],
     repo: gh("Ptah"),
     demo: "https://minhnguyen3001.github.io/Ptah/",
-    thumbnail: { src: "/projects/ptah.jpg", alt: "Ptah showing Chicago's Loop in 3D, with the planning advisor and urban-impact dashboard" },
+    media: {
+      src: "/projects/ptah.jpg",
+      video: "/projects/ptah.webm",
+      width: 960,
+      height: 570,
+      alt: "Animated aerial view of Chicago's Loop in Ptah, with streets coloured by simulated traffic",
+      caption: "Chicago's Loop with the simulation running at 60× speed while the camera turns. Streets are coloured by traffic, green flowing to red jammed. Recorded from the live demo.",
+    },
     study: {
       problem:
         "Seeing how a change to a real neighbourhood would play out, such as a new road, a bus line or a rezoned block, usually takes specialist software, licensed data and a server. Ptah asks how far you can get with open data, a browser and no backend at all.",
@@ -109,6 +117,13 @@ export const projects: Project[] = [
   },
   {
     slug: "chw-readmission",
+    media: {
+      src: "/projects/caurs-2025-poster.jpg",
+      width: 2400,
+      height: 1965,
+      alt: "Research poster: Leveraging Community Health Worker notes to supplement tabular features and improve the classification of emergency department readmissions",
+      caption: "Poster presented at the Chicago Area Undergraduate Research Symposium, 19 April 2025. Click to open full size. Co-authors' email addresses removed.",
+    },
     icon: "health",
     plain:
       "Community health workers note what patients need, like food or a ride. This research asked whether those notes can predict who returns to the ER within a month.",

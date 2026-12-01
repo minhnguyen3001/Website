@@ -19,7 +19,6 @@ const NAV = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "stack", label: "Tech stack" },
-  { id: "contact", label: "Contact" },
 ];
 
 export function SiteHeader() {

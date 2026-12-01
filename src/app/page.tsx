@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ContactForm } from "@/components/ContactForm";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
-import { ProjectGrid } from "@/components/ProjectCard";
+import { OpenProjectButton, ProjectGrid } from "@/components/ProjectCard";
 import { Section, Tags } from "@/components/Section";
 import { education, experience, profile, research, skills } from "@/data/profile";
-import { featured, projects } from "@/data/projects";
+import { featured, getProject, projects } from "@/data/projects";
 
 const bullet = "relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:size-1 before:rounded-full before:bg-haze";
 
@@ -80,10 +79,10 @@ export default function Home() {
                 </ul>
                 {r.collaborators && <p className="mt-3 text-sm text-haze">{r.collaborators}</p>}
               </details>
-              {r.slug && (
-                <Link href={`/projects/${r.slug}`} className="link mt-auto pt-5 text-ink">
-                  Project details
-                </Link>
+              {r.slug && getProject(r.slug) && (
+                <div className="mt-auto pt-5">
+                  <OpenProjectButton p={getProject(r.slug)!}>Project details</OpenProjectButton>
+                </div>
               )}
             </article>
           ))}
@@ -163,33 +162,6 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="contact" title="Contact" intro="Open to internships, research collaborations and graduate-school conversations.">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <a href={`mailto:${profile.email}`} className="link break-all text-2xl text-ink md:text-3xl">
-              {profile.email}
-            </a>
-            <ul className="mt-8 space-y-4">
-              <li>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-haze hover:text-ink">
-                  <GitHubIcon /> github.com/{profile.githubHandle}
-                </a>
-              </li>
-              <li>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-haze hover:text-ink">
-                  <LinkedInIcon /> LinkedIn profile
-                </a>
-              </li>
-              <li>
-                <a href={profile.resume} download className="inline-flex items-center gap-3 text-haze hover:text-ink">
-                  <DownloadIcon /> Resume (PDF)
-                </a>
-              </li>
-            </ul>
-          </div>
-          <ContactForm />
-        </div>
-      </Section>
     </>
   );
 }

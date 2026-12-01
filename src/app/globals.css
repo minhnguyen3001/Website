@@ -55,6 +55,11 @@ body {
   color: var(--color-night);
 }
 
+/* Keep the page still behind an open project window. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-sodium);
   outline-offset: 3px;

@@ -14,13 +14,13 @@ export const LinkedInIcon = ({ className }: P) => (
   </svg>
 );
 
-// "MN" monogram: the letters share one stem, lit in the accent. Same drawing as src/app/icon.svg.
+// "MN" monogram: two monoline letters on an accent baseline. Same drawing as src/app/icon.svg.
 export const Monogram = ({ className }: P) => (
   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden focusable={false} className={className}>
     <rect width="32" height="32" rx="8" fill="#0e1628" />
     <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#2a3b5c" />
-    <path d="M6.5 23V9l5.25 7.5L17 9M17 9l8.5 14V9" fill="none" stroke="#e7ebf3" strokeWidth={2} strokeLinecap="square" />
-    <path d="M17 9v14" stroke="#f2b25c" strokeWidth={2} strokeLinecap="square" />
+    <path d="M5 22.5V9.5l5 7 5-7v13M18.5 22.5V9.5l8 13V9.5" fill="none" stroke="#e7ebf3" strokeWidth={2.2} strokeLinecap="square" />
+    <path d="M5 26h21.5" stroke="#f2b25c" strokeWidth={1.6} strokeLinecap="round" />
   </svg>
 );
 
