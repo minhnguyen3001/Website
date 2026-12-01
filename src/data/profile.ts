@@ -5,7 +5,6 @@ export const profile = {
   name: "Minh Nguyen",
   fullName: "Hoang Minh Nguyen",
   role: "Computer Science student at DePaul University",
-  intro: "Computer science and data science student at DePaul University. I do research in data and visualization and build intelligent systems, from health-outcome models to a real-world city simulator.",
   email: "MNGUYE93@depaul.edu",
   github: "https://github.com/minhnguyen3001",
   githubHandle: "minhnguyen3001",
@@ -24,8 +23,7 @@ export type Role = {
   tools: string[];
 };
 
-// Most recent first.
-export const experience: Role[] = [
+const roles: Role[] = [
   {
     title: "Audit Intern",
     org: "BDO",
@@ -77,6 +75,13 @@ export const experience: Role[] = [
     tools: ["Python", "Django", "Django REST Framework", "JWT", "SQLite", "trame", "VTK"],
   },
 ];
+
+// "Sept 2026" -> months since year 0; "Present" sorts above everything.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const monthValue = (d: string) => (d === "Present" ? Infinity : Number(d.slice(-4)) * 12 + MONTHS.indexOf(d.slice(0, 3)));
+
+// Ordered by end date, most recent (or ongoing) first; ties broken by the later start.
+export const experience = [...roles].sort((x, y) => monthValue(y.end) - monthValue(x.end) || monthValue(y.start) - monthValue(x.start));
 
 export type ResearchItem = {
   title: string;

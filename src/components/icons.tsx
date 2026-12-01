@@ -14,11 +14,13 @@ export const LinkedInIcon = ({ className }: P) => (
   </svg>
 );
 
-// "MN" monogram; same drawing as src/app/icon.svg.
+// "MN" monogram: the letters share one stem, lit in the accent. Same drawing as src/app/icon.svg.
 export const Monogram = ({ className }: P) => (
   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden focusable={false} className={className}>
-    <rect width="32" height="32" rx="7" fill="#0e1628" stroke="#1f2c45" />
-    <path d="M5 22V10l5 7 5-7v12M18.5 22V10l8.5 12V10" fill="none" stroke="#f2b25c" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+    <rect width="32" height="32" rx="8" fill="#0e1628" />
+    <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#2a3b5c" />
+    <path d="M6.5 23V9l5.25 7.5L17 9M17 9l8.5 14V9" fill="none" stroke="#e7ebf3" strokeWidth={2} strokeLinecap="square" />
+    <path d="M17 9v14" stroke="#f2b25c" strokeWidth={2} strokeLinecap="square" />
   </svg>
 );
 
@@ -35,3 +37,8 @@ export const MenuIcon = (p: P) => <Stroke {...p} d="M4 7h16M4 12h16M4 17h16" />;
 export const CloseIcon = (p: P) => <Stroke {...p} d="M6 6l12 12M18 6 6 18" />;
 export const CopyIcon = (p: P) => <Stroke {...p} d="M9 9h11v11H9zM5 15H4V4h11v1" />;
 export const CheckIcon = (p: P) => <Stroke {...p} d="M5 12.5l4.5 4.5L19 7" />;
+
+export const SunIcon = (p: P) => (
+  <Stroke {...p} d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+);
+export const MoonIcon = (p: P) => <Stroke {...p} d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />;

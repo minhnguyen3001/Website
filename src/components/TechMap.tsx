@@ -92,7 +92,7 @@ export function TechMap() {
                   key={a + b}
                   d={`M${x1},${A.y} C${mx},${A.y} ${mx},${B.y} ${x2},${B.y}`}
                   fill="none"
-                  stroke={on ? "#f2b25c" : "#2a3b5c"}
+                  style={{ stroke: on ? "var(--color-sodium)" : "var(--color-link)" }}
                   strokeOpacity={related ? (on ? 0.9 : 0.25) : 0.7}
                   strokeWidth={on ? 1.4 : 1}
                   className="transition-[stroke,stroke-opacity] duration-200"

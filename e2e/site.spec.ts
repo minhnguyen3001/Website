@@ -30,6 +30,24 @@ test("home renders every section without errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("experience is ordered by end date, current role first", async ({ page }) => {
+  await page.goto("/");
+  const titles = await page.locator("#experience h3").allInnerTexts();
+  expect(titles).toEqual(["Class Grader", "Audit Intern", "Research Group Member, VIDA Lab", "Research Assistant, Motorola Solutions Foundation Scholars Program"]);
+});
+
+test("theme switch toggles light mode and remembers it", async ({ page }) => {
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).not.toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch between light and dark mode" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch between light and dark mode" }).click();
+  await expect(html).not.toHaveAttribute("data-theme", "light");
+});
+
 test("all routes respond and unknown slugs 404", async ({ request }) => {
   for (const path of ["/", "/projects", ...studies.map((p) => `/projects/${p.slug}`), "/sitemap.xml", "/robots.txt", "/opengraph-image", "/icon.svg"]) {
     expect((await request.get(path)).status(), path).toBe(200);

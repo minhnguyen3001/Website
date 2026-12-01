@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `light:` utilities apply when <html data-theme="light">. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   --color-night: #070d1a;
   --color-deep: #0e1628;
@@ -7,7 +10,8 @@
   --color-ink: #e7ebf3;
   --color-haze: #8d99b0;
   --color-sodium: #f2b25c;
-  --color-contour: #23365c;
+  --color-glow: #f8dcae;
+  --color-link: #2a3b5c;
 
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 
@@ -16,7 +20,21 @@
   --text-display--letter-spacing: -0.035em;
 }
 
+/* Light theme: same tokens, new values. Dark is the default. */
+:root[data-theme="light"] {
+  --color-night: #f6f7f9;
+  --color-deep: #ffffff;
+  --color-rule: #dde2ea;
+  --color-ink: #141a26;
+  --color-haze: #586377;
+  --color-sodium: #a65c00;
+  --color-glow: #d68a2e;
+  --color-link: #c9d1dd;
+  color-scheme: light;
+}
+
 html {
+  color-scheme: dark;
   background: var(--color-night);
   color: var(--color-ink);
   scroll-behavior: smooth;

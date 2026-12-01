@@ -24,10 +24,9 @@ export default function Home() {
             className="size-32 shrink-0 rounded-full object-cover ring-1 ring-rule ring-offset-4 ring-offset-night md:size-44"
           />
           <div>
-            <h1 className="bg-gradient-to-r from-sodium to-[#f8dcae] bg-clip-text pb-2 text-5xl font-semibold tracking-[-0.03em] text-transparent md:text-6xl">
+            <h1 className="bg-gradient-to-r from-sodium to-glow bg-clip-text pb-2 text-5xl font-semibold tracking-[-0.03em] text-transparent md:text-6xl">
               {profile.name}
             </h1>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-haze">{profile.intro}</p>
             <ul className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">

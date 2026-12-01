@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
+import { themeScript } from "@/components/ThemeToggle";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
@@ -20,11 +21,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#070d1a", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#070d1a", colorScheme: "dark light" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${schibsted.variable} antialiased`}>
+    <html lang="en" className={`${schibsted.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-night">
         <SiteHeader />
         <main id="main" className="flex-1">
