@@ -1,13 +1,29 @@
 # Minh Nguyen: personal portfolio
 
-The personal site of Hoang Minh Nguyen, a computer science (data science minor) student at DePaul University. It covers selected projects with case studies, research, experience, an interactive technical map, skills, education and contact.
+**Live site: https://minhnguyen3001.github.io/Website/**
+
+[![Deploy to GitHub Pages](https://github.com/minhnguyen3001/Website/actions/workflows/pages.yml/badge.svg)](https://github.com/minhnguyen3001/Website/actions/workflows/pages.yml)
+
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
+![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white)
+![R](https://img.shields.io/badge/R_%2B_knitr-276DC3?style=for-the-badge&logo=r&logoColor=white)
+
+The personal site of Hoang Minh Nguyen, a computer science student (data science minor) at DePaul University: projects that open in detail windows, research, experience, education and skills, with a light/dark theme.
 
 ## Stack
 
-- Next.js 16 (App Router, every route prerendered), React 19, TypeScript
-- Tailwind CSS 4, Schibsted Grotesk via `next/font`
-- No animation or icon library: the hero is one `<canvas>` (marching-squares contour field), icons are inline SVG
-- Playwright for end-to-end tests
+- **Next.js 16** (App Router, static export) with **React 19** and **TypeScript**
+- **Tailwind CSS 4**, Schibsted Grotesk via `next/font`; light and dark themes from one set of colour tokens
+- Native `<dialog>` project windows; inline SVG icons; no animation or UI library
+- **Playwright** end-to-end tests against the exact GitHub Pages build
+- **GitHub Actions** builds and deploys to **GitHub Pages** on every push to `main`
+- Project documents typeset in **LaTeX** (XeLaTeX); the S&P 500 report is generated with **R + knitr**
 
 ## Run it
 
