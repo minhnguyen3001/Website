@@ -55,4 +55,4 @@ The PDFs in the project windows are typeset from `latex/` (poster, abstract, Cov
 
 ## Project docs
 
-`docs/CONTENT_AUDIT.md` (sources and gaps), `docs/PROJECT_INVENTORY.md` (project ranking), `docs/IMPLEMENTATION_PLAN.md` (design system and architecture), `TODO.md`, `HANDOFF.md`.
+`docs/CONTENT_AUDIT.md` (sources and gaps), `docs/PROJECT_INVENTORY.md` (project ranking), `docs/IMPLEMENTATION_PLAN.md` (design system and architecture). Working notes (`TODO.md`, `HANDOFF.md`) are kept locally and not committed.
