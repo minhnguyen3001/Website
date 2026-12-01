@@ -1,23 +1,65 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { OpenProjectButton, ProjectGrid } from "@/components/ProjectCard";
 import { Section, Tags } from "@/components/Section";
-import { asset } from "@/lib/site";
+import { asset, siteUrl } from "@/lib/site";
 import { education, experience, profile, research, skills } from "@/data/profile";
 import { featured, getProject, projects } from "@/data/projects";
+
+export const metadata: Metadata = { alternates: { canonical: `${siteUrl}/` } };
+
+// Structured data for search engines. Facts only from profile.ts (resume and verified profiles).
+const origin = new URL(siteUrl).origin;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      alternateName: profile.shortName,
+      givenName: profile.givenName,
+      familyName: profile.familyName,
+      url: `${siteUrl}/`,
+      image: `${origin}${asset("/minh-nguyen.jpg")}`,
+      email: `mailto:${profile.email}`,
+      description:
+        "Computer science student at DePaul University with a minor in data science and undergraduate research experience in machine learning, data science and visualization.",
+      affiliation: { "@type": "CollegeOrUniversity", name: education.school, url: "https://www.depaul.edu" },
+      homeLocation: { "@type": "Place", name: "Chicago, Illinois" },
+      knowsAbout: ["Computer science", "Artificial intelligence", "Machine learning", "Data science", "Software engineering", "Data visualization"],
+      sameAs: [profile.github, profile.linkedin],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: profile.name,
+      alternateName: `${profile.shortName} portfolio`,
+      author: { "@id": `${siteUrl}/#person` },
+      inLanguage: "en",
+    },
+  ],
+};
 
 const bullet = "relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:size-1 before:rounded-full before:bg-haze";
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // "<" escaped so the JSON can never close the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* Intro: photo, name, links */}
       <section className="mx-auto max-w-[68rem] px-6 pb-12 pt-28 sm:px-10 md:pb-16 md:pt-32 lg:px-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
           <Image
             src={asset("/minh-nguyen.jpg")}
-            alt={`Portrait of ${profile.name}`}
+            alt={`${profile.name}, computer science student at DePaul University`}
             width={400}
             height={400}
             priority

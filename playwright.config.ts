@@ -16,7 +16,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run build && rm -rf .pages && mkdir .pages && cp -R out .pages${BASE} && npx serve .pages -l ${PORT} --no-clipboard`,
-    env: { NEXT_PUBLIC_BASE_PATH: BASE },
+    env: { NEXT_PUBLIC_BASE_PATH: BASE, NEXT_PUBLIC_SITE_URL: `https://minhnguyen3001.github.io${BASE}` },
     url: `http://localhost:${PORT}${BASE}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,

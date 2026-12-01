@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
     title: p.title,
     description: p.plain,
     alternates: { canonical: `${siteUrl}/projects/${p.slug}/` },
-    openGraph: { title: `${p.title}: ${p.tagline}`, description: p.plain, images: [p.media ? `${new URL(siteUrl).origin}${p.media.src}` : `${siteUrl}/og-preview.png`] },
+    openGraph: { title: `${p.title}: ${p.tagline}`, description: p.plain, url: `${siteUrl}/projects/${p.slug}/`, images: [p.media ? `${new URL(siteUrl).origin}${p.media.src}` : `${siteUrl}/og-preview.png`] },
   };
 }
 

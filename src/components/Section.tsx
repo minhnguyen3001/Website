@@ -4,11 +4,13 @@ import type { ReactNode } from "react";
 export function Section({
   id,
   title,
+  titleAs: Title = "h2",
   intro,
   children,
 }: {
   id: string;
   title: string;
+  titleAs?: "h1" | "h2";
   intro?: string;
   children: ReactNode;
 }) {
@@ -19,12 +21,12 @@ export function Section({
       className="mx-auto max-w-[68rem] px-6 sm:px-10 lg:px-16"
     >
       <div className="border-t border-rule/50 py-14 md:py-16">
-        <h2
+        <Title
           id={`${id}-title`}
           className="text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl"
         >
           {title}
-        </h2>
+        </Title>
         {intro && (
           <p className="mt-2 max-w-2xl text-haze">
             {intro}

@@ -21,7 +21,7 @@ test("home renders every section without errors", async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.name);
-  await expect(page.getByRole("img", { name: `Portrait of ${profile.name}` })).toBeVisible();
+  await expect(page.getByRole("img", { name: new RegExp(`^${profile.name}, computer science student`) })).toBeVisible();
   for (const id of ["projects", "research", "experience", "education", "skills"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
@@ -155,3 +155,54 @@ for (const width of [390, 768, 1280, 1680]) {
     }
   });
 }
+
+// ---------- SEO ----------
+const SITE = "https://minhnguyen3001.github.io/Website"; // canonical host the Pages build is configured for
+const seoPages = ["./", "projects/", ...studies.map((p) => `projects/${p.slug}/`)];
+
+test("every page has title, description, one h1, self canonical and no noindex", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "metadata is the same on every device");
+  const titles = new Set<string>();
+  for (const path of seoPages) {
+    await page.goto(path);
+    const title = await page.title();
+    expect(title, path).toContain(profile.name);
+    titles.add(title);
+    expect((await page.locator('meta[name="description"]').getAttribute("content"))?.length ?? 0, path).toBeGreaterThan(50);
+    await expect(page.locator("h1"), path).toHaveCount(1);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(canonical, path).toBe(`${SITE}/${path === "./" ? "" : path}`);
+    expect(await page.locator('meta[property="og:url"]').getAttribute("content"), path).toBe(canonical);
+    expect(await page.locator('meta[name="robots"]').getAttribute("content"), path).not.toContain("noindex");
+    for (const img of await page.locator("img").all()) expect(await img.getAttribute("alt"), path).not.toBeNull();
+  }
+  expect(titles.size, "titles are unique").toBe(seoPages.length);
+});
+
+test("home page has valid Person structured data", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "same on every device");
+  await page.goto("./");
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(blocks).toHaveLength(1);
+  const graph = JSON.parse(blocks[0])["@graph"];
+  const person = graph.find((n: { "@type": string }) => n["@type"] === "Person");
+  expect(person).toMatchObject({ name: "Hoang Minh Nguyen", alternateName: "Minh Nguyen", givenName: "Hoang Minh", familyName: "Nguyen", url: `${SITE}/` });
+  expect(person.sameAs).toEqual([profile.github, profile.linkedin]);
+  expect(person.affiliation.name).toBe("DePaul University");
+});
+
+test("sitemap lists only real canonical pages, and every internal link resolves", async ({ page, request }, info) => {
+  test.skip(info.project.name !== "desktop", "same on every device");
+  const xml = await (await request.get("sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  expect(urls).toEqual(seoPages.map((p) => `${SITE}/${p === "./" ? "" : p}`));
+  for (const u of urls) expect((await request.get(u.replace(`${SITE}/`, ""))).status(), u).toBe(200);
+
+  const internal = new Set<string>();
+  for (const path of ["./", "projects/"]) {
+    await page.goto(path);
+    for (const href of await page.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))
+      if (href.startsWith("http://localhost")) internal.add(href.split("#")[0]);
+  }
+  for (const href of internal) expect((await request.get(href)).status(), href).toBe(200);
+});

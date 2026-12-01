@@ -4,8 +4,11 @@ import { asset } from "@/lib/site";
 // (see docs/CONTENT_AUDIT.md). To swap the resume, replace the PDF at `resume` in /public.
 
 export const profile = {
-  name: "Minh Nguyen",
-  fullName: "Hoang Minh Nguyen",
+  // Legal name (given names "Hoang Minh", family name "Nguyen"); "Minh Nguyen" is what people call me.
+  name: "Hoang Minh Nguyen",
+  givenName: "Hoang Minh",
+  familyName: "Nguyen",
+  shortName: "Minh Nguyen",
   role: "Computer Science student at DePaul University",
   email: "MNGUYE93@depaul.edu",
   github: "https://github.com/minhnguyen3001",
@@ -160,7 +163,7 @@ export const education = {
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Python", "TypeScript", "Java", "SQL", "R", "Scala", "C", "Assembly"] },
   {
-    group: "AI and machine learning",
+    group: "Artificial intelligence and machine learning",
     items: ["scikit-learn", "Large language models", "BERT", "Random forests", "K-means and PCA", "Model Context Protocol"],
   },
   {
