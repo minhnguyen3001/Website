@@ -152,7 +152,7 @@ export default function Home() {
         </article>
       </Section>
 
-      <Section id="stack" title="Tech stack">
+      <Section id="skills" title="Skills">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((s) => (
             <div key={s.group} className="rounded-xl border border-rule p-5">

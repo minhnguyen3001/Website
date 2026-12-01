@@ -82,7 +82,7 @@ export const projects: Project[] = [
       width: 960,
       height: 570,
       alt: "Animated aerial view of Chicago's Loop in Ptah, with streets coloured by simulated traffic",
-      caption: "Chicago's Loop with the simulation running at 20× speed: the camera slowly orbits, zooms in, then pulls back out. Streets are coloured by traffic, green flowing to red jammed. Recorded from the live demo.",
+      caption: "Chicago's Loop with the simulation running: the camera orbits, zooms down to street level, then pulls back out (clip sped up 1.6×). Streets are coloured by traffic, green flowing to red jammed. Recorded from the live demo.",
     },
     study: {
       problem:

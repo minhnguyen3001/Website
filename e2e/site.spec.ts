@@ -22,7 +22,7 @@ test("home renders every section without errors", async ({ page }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.name);
   await expect(page.getByRole("img", { name: `Portrait of ${profile.name}` })).toBeVisible();
-  for (const id of ["projects", "research", "experience", "education", "stack"]) {
+  for (const id of ["projects", "research", "experience", "education", "skills"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   await noHorizontalOverflow(page);
