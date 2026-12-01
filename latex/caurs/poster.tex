@@ -1,0 +1,120 @@
+% CAURS 2025 poster, typeset in LaTeX from the original PowerPoint. Compile with XeLaTeX.
+% Same content as the original; co-authors' email addresses are omitted for the web copy.
+\documentclass{article}
+\usepackage[paperwidth=24in,paperheight=20.6in,margin=0.45in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{anyfontsize,xcolor,graphicx,tcolorbox,enumitem,amsmath,booktabs,colortbl,array}
+\tcbuselibrary{skins}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{navy}{HTML}{1F3A68}
+\definecolor{brick}{HTML}{A9564B}
+\definecolor{panel}{HTML}{F5F7FA}
+
+\newtcolorbox{block}[1]{enhanced,colback=panel,colframe=navy!25,boxrule=1.2pt,arc=10pt,
+  left=18pt,right=18pt,top=14pt,bottom=16pt,
+  title={\sffamily\bfseries\fontsize{26}{30}\selectfont #1},coltitle=white,
+  attach boxed title to top left={xshift=16pt,yshift=-14pt},
+  boxed title style={colback=brick,colframe=brick,arc=6pt,left=12pt,right=12pt,top=6pt,bottom=6pt}}
+\setlist{leftmargin=1.2em,itemsep=0.45em,topsep=0.4em}
+\newcommand{\body}{\fontsize{15.5}{21}\selectfont}
+
+\begin{document}
+\body
+% ---------- Title band ----------
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=12pt,left=24pt,right=24pt,top=14pt,bottom=14pt]
+\begin{minipage}[c]{0.09\linewidth}\includegraphics[width=\linewidth]{image1.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.66\linewidth}\color{white}
+  {\raggedright\hyphenpenalty=10000\sffamily\bfseries\fontsize{34}{40}\selectfont Leveraging Community Health Worker (CHW) Notes to Supplement Tabular Features and Improve the Classification of Emergency Department (ED) Readmissions\par}
+  \vspace{12pt}
+  {\sffamily\bfseries\fontsize{21}{26}\selectfont Minh Nguyen, Ankita Mishra, Navika Maglani, Charmi Patel, Daniela Raicu, Kelly McCabe, Jacob Furst, and Roselyne Tchoua\par}
+  \vspace{6pt}
+  {\itshape\fontsize{19}{24}\selectfont DePaul University, College of Computing and Digital Media\quad\textbullet\quad Sinai Urban Health Institute\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\linewidth}\color{white}\raggedleft
+  {\sffamily\fontsize{17}{22}\selectfont This work has been partially supported by the Motorola Scholars Program\par}
+  \vspace{14pt}
+  {\sffamily\fontsize{17}{22}\selectfont Contact: mnguye93@depaul.edu\par}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{18pt}
+% ---------- Two columns ----------
+\begin{minipage}[t]{0.39\linewidth}\vspace{0pt}
+\begin{block}{Abstract}
+As machine learning advances, researchers and healthcare providers are applying it to health informatics to \textbf{improve outcomes and promote equity}. The Centers for Medicare and Medicaid Services view \textbf{30-day Emergency Department (ED) readmissions} as a key quality measure, aiming to \textbf{reduce readmission rates}. The Sinai Urban Health Institute (SUHI) trains Community Health Workers (CHWs) from local Chicago neighborhoods to support patients after discharge, helping prevent readmissions. While CHW and Social Determinants of Health (SDoH) data have been used in predictive models, CHW text notes remain untapped due to their \textbf{unstructured nature}. Our project focuses on a \textbf{subset of ``resource notes'' (e.g., food, transportation)} to enrich CHW notes with tags that may improve readmission predictions. So far, we have conducted frequency analysis and visualizations, highlighting \textbf{differences between contact and resource notes}, particularly around \textbf{food and transportation}. Preliminary results indicate a \textbf{potential association between resource needs and readmission rates}, supported by Yule's Q analysis.
+\end{block}
+\vspace{18pt}
+\begin{block}{Background}
+Food insecurity is a key factor in hospital readmissions. Through the Hospital Readmission Reduction Program, hospitals are incentivized to address this issue with interventions like healthy food prescriptions and medically tailored meals. Sinai Urban Health Institute and DePaul University are using community health worker (CHW) data to identify high-risk patients. Our research applies machine learning to CHW resource notes to improve readmission predictions, with early results showing a link between unmet resource needs and higher readmission risk.
+\end{block}
+\vspace{18pt}
+\begin{block}{Methodology}
+Notes in the form of categorical variables are transformed into binary indicators of whether patients need any type of SDoH resource. Yule's Q is then applied to find the correlation between resource notes and the patient's readmission status.
+\[ \text{Yule's } Q = \frac{AD - BC}{AD + BC} \]
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\bfseries}l c c}
+  \rowcolor{navy}\color{white}Yule's Q $=-1.0$ & \color{white}\bfseries Readmitted & \color{white}\bfseries Not Readmitted \\
+  Food\_res & A & B \\
+  \rowcolor{navy!8}Food\_nores & C & D \\
+\end{tabular}
+\end{center}
+\begin{itemize}[label={}]
+  \item $A$ = Readmitted patients with food resource notes
+  \item $B$ = Non-readmitted patients with food resource notes
+  \item $C$ = Readmitted patients without food resource notes
+  \item $D$ = Non-readmitted patients without food resource notes
+\end{itemize}
+\end{block}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.585\linewidth}\vspace{0pt}
+\begin{block}{Results \& Future Work}
+\begin{itemize}
+  \item 441 out of 2,177 patients had resource notes available from community health workers (CHWs).
+  \item We explored readmission rates across resource-note categories that indicate patients' readmission status.
+\end{itemize}
+\vspace{6pt}
+\begin{minipage}[t]{0.38\linewidth}
+\begin{itemize}
+  \item Most patients (100 with food and 92 with transport needs) have a food or transportation need indicated in the resource notes.
+  \item However, when they were not provided with food or transportation resources, they had the highest readmission rates.
+  \item The provision of SDoH-needed resources drastically reduces readmission rates in patients.
+\end{itemize}
+\vspace{10pt}
+\begin{itemize}
+  \item Patients without food resource notes were all readmitted.
+  \item Patients with food resource notes had a much lower readmission rate (21 out of 91, about 23\%).
+  \item The negative Yule's Q of $-1.0$ means that the presence of food resource notes is strongly and perfectly negatively associated with readmission in this dataset, suggesting that those with food resource support were less likely to be readmitted.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.6\linewidth}
+  \vspace{0pt}
+  \includegraphics[width=\linewidth]{image3.png}\par\vspace{10pt}
+  \includegraphics[width=\linewidth]{image2.png}\par\vspace{14pt}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{>{\bfseries}l c c}
+    \rowcolor{navy}\color{white}Yule's Q $=-1.0$ & \color{white}\bfseries Readmitted & \color{white}\bfseries Not Readmitted \\
+    Food\_res & 21 (a) & 70 (b) \\
+    \rowcolor{navy!8}Food\_nores & 3 (c) & 0 (d) \\
+  \end{tabular}
+  \end{center}
+\end{minipage}
+
+\vspace{14pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{navy} Future Work}
+\begin{itemize}
+  \item Because data is limited, synthetic data will be created to see how many notes are needed to change the Yule's Q value.
+  \item Identification of SDoH categories in unstructured contact notes by training Doc2Vec and Support Vector Machine (SVM) models on labeled resource-notes data.
+  \item Investigate the impact of including contact notes along with tabular data to reduce hospital readmission rates.
+\end{itemize}
+\end{block}
+\vspace{18pt}
+\begin{block}{Acknowledgment}
+We would like to acknowledge the support of the following funding: Motorola Solutions Foundation Scholar Programs and the Sinai Urban Health Institute.
+\end{block}
+\end{minipage}
+\end{document}

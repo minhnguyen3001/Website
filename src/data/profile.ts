@@ -1,3 +1,5 @@
+import { asset } from "@/lib/site";
+
 // Single source for personal content. Every fact here is from the resume or a public repo
 // (see docs/CONTENT_AUDIT.md). To swap the resume, replace the PDF at `resume` in /public.
 
@@ -9,7 +11,7 @@ export const profile = {
   github: "https://github.com/minhnguyen3001",
   githubHandle: "minhnguyen3001",
   linkedin: "https://www.linkedin.com/in/-minh-h-nguyen-/",
-  resume: "/Minh_Nguyen_Resume.pdf",
+  resume: asset("/Minh_Nguyen_Resume.pdf"),
   location: "Chicago, IL",
 };
 

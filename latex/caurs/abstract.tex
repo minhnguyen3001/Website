@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\input{../style.tex}
+\fancyhead[L]{\small\sffamily CAURS 2025 Abstract}
+\fancyhead[R]{\small\sffamily DePaul University \& Sinai Urban Health Institute}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  {\sffamily\Large\bfseries\color{accent} Leveraging Community Health Worker (CHW) Notes to Supplement Tabular Features and Improve the Classification of Emergency Department (ED) Readmissions\par}
+  \vspace{1.2em}
+  {\large \textbf{Minh Nguyen}$^{a}$, Ankita Mishra$^{a}$, Navika Maglani$^{a}$, Charmi Patel$^{a}$, Daniela Raicu$^{a}$, Kelly McCabe$^{b}$, Jacob Furst$^{a}$, and Roselyne Tchoua$^{a,*}$\par}
+  \vspace{0.8em}
+  {\itshape $^{a}$College of Computing and Digital Media, DePaul University, Chicago, Illinois, USA, 60604\par
+  $^{b}$Sinai Urban Health Institute, Chicago, Illinois, USA, 60608\par}
+  \vspace{0.6em}
+  {\small Email: mnguye93@depaul.edu \qquad $^{*}$Principal investigator: Roselyne Tchoua\par}
+  \vspace{0.4em}
+  {\small Chicago Area Undergraduate Research Symposium (CAURS), April 19, 2025\par}
+\end{center}
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+
+\section*{Abstract}
+As the capabilities of machine learning have developed, researchers and healthcare providers are exploring its application to health informatics to improve outcomes and address health equity. The Centers for Medicare and Medicaid Services consider 30-day readmission rates to the Emergency Department (ED) an important measure of care quality, reflecting how well hospitals prevent complications and ensure smooth care transitions. While certain readmissions are necessary, the goal is to reduce avoidable unplanned revisits.
+
+The Sinai Urban Health Institute (SUHI), which has a long history of health equity research, trains Community Health Workers (CHWs) to follow up with patients post-discharge, offering resources that help prevent 30-day ED readmissions. The CHWs come from the same Chicago neighborhoods as the patients and serve as trusted liaisons between the hospital and the patients. Past research has demonstrated the value of integrating CHW and Social Determinants of Health (SDoH) data in predictive models of 30-day ED readmissions. However, text notes recorded by CHWs have not been utilized. Incorporating these notes is challenging due to their sparsity, varied structure, and the absence of labeled content.
+
+Our project aims to leverage a subset of ``resource notes,'' which document specific resource needs (e.g., food or transportation), to enrich the broader set of CHW notes with meaningful tags that could help further enhance 30-day ED readmission prediction. So far, we have generated frequency analyses and visualizations to help the team understand the differences between contact and resource notes, with a particular focus on food and transportation resource notes, which are more represented in our dataset. Preliminary findings suggest that patients with certain resource notes may experience different readmission rates. We also examined the total readmission rate for each resource type and applied Yule's Q to assess whether patients receiving resources differ from those who do not.
+
+\end{document}

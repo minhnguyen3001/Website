@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-import { ExternalIcon, GitHubIcon } from "./icons";
+import { ExternalIcon, GitHubIcon, PdfIcon } from "./icons";
 import { Tags } from "./Section";
 
 // Full project write-up. Shared by the pop-up window on the home/projects pages and the
@@ -16,7 +16,12 @@ const GLYPHS: Record<Project["icon"], string> = {
   plant: "M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5zM7 21h10",
 };
 
-export function ProjectIcon({ icon }: { icon: Project["icon"] }) {
+// The project's own logo when it has one, otherwise a line glyph.
+export function ProjectIcon({ p }: { p: Project }) {
+  if (p.logo)
+    // eslint-disable-next-line @next/next/no-img-element -- tiny SVG, nothing to optimise
+    return <img src={p.logo} alt="" width={40} height={40} className="size-10 shrink-0 rounded-lg" />;
+  const icon = p.icon;
   return (
     <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-rule bg-night text-sodium">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -106,7 +111,7 @@ export function ProjectMedia({ p }: { p: Project }) {
           className="w-full rounded-lg border border-rule"
         />
       ) : (
-        <a href={m.src} target="_blank" rel="noopener noreferrer" title="Open full size">
+        <a href={m.href ?? m.src} target="_blank" rel="noopener noreferrer" title="Open full size">
           <Image src={m.src} alt={m.alt} width={m.width} height={m.height} sizes="(min-width: 1024px) 860px, 100vw" className="w-full rounded-lg border border-rule" />
         </a>
       )}
@@ -121,7 +126,7 @@ export function ProjectDetails({ p, titleAs: Title = "h2" }: { p: Project; title
     <div className="space-y-6">
       <header>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <ProjectIcon icon={p.icon} />
+          <ProjectIcon p={p} />
           <Title className="text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl">{p.title}</Title>
           <div className="flex flex-wrap gap-2">
             {p.repo && (
@@ -129,6 +134,11 @@ export function ProjectDetails({ p, titleAs: Title = "h2" }: { p: Project; title
                 <GitHubIcon className="size-4" /> GitHub
               </a>
             )}
+            {p.documents?.map((d) => (
+              <a key={d.href} href={d.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-rule px-3 py-1 text-sm text-ink hover:border-sodium">
+                <PdfIcon className="h-4 w-auto" /> {d.label}
+              </a>
+            ))}
             {p.demo && (
               <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-sodium px-3 py-1 text-sm font-medium text-night hover:opacity-90">
                 Live demo <ExternalIcon className="size-3.5" />

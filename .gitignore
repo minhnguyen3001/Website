@@ -44,3 +44,18 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /e2e/screenshots/
+
+# LaTeX build output (PDFs the site serves are copied to public/docs)
+/latex/**/*.aux
+/latex/**/*.log
+/latex/**/*.out
+/latex/**/*.toc
+/latex/**/*.nav
+/latex/**/*.snm
+/latex/**/*.fls
+/latex/**/*.fdb_latexmk
+/latex/**/*.xdv
+/latex/**/*.pdf
+/latex/sp500/report.tex
+/latex/sp500/figure/
+/.pages/

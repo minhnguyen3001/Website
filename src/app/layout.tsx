@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: profile.name, template: `%s | ${profile.name}` },
   description,
   authors: [{ name: profile.fullName, url: profile.github }],
-  openGraph: { type: "website", siteName: profile.name, title: `${profile.name}: building intelligent systems`, description, url: "/" },
+  openGraph: { type: "website", siteName: profile.name, title: profile.name, description, url: `${siteUrl}/`, images: [`${siteUrl}/og.png`] },
   twitter: { card: "summary_large_image" },
 };
 

@@ -55,7 +55,7 @@ export function ProjectCard({ p }: { p: Project }) {
       }`}
     >
       <div className="flex items-center gap-3">
-        <ProjectIcon icon={p.icon} />
+        <ProjectIcon p={p} />
         <h3 className="text-[1.05rem] font-semibold leading-snug text-ink">
           {clickable ? (
             <button

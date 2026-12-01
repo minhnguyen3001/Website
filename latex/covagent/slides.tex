@@ -1,0 +1,125 @@
+% SE 333 final presentation (CovAgent), typeset with Beamer from the original PowerPoint. Compile with XeLaTeX.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVuSansMono}[Extension=.ttf,Scale=0.85]
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{1F3A68}
+\definecolor{amber}{HTML}{C9822B}
+\definecolor{ink}{HTML}{1B2230}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{itemize item}{fg=amber}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\rule{0.45em}{0.45em}}}
+\setbeamertemplate{frametitle}{\vspace{0.6em}\insertframetitle\par\vspace{0.1em}{\color{amber}\rule{2.2em}{2pt}}}
+\setbeamertemplate{footline}{\hfill{\tiny\color{gray}CovAgent \quad \insertframenumber\,/\,\inserttotalframenumber}\hspace{1.2em}\vspace{0.8em}}
+\setlength{\leftmargini}{1.1em}
+\newcommand{\lead}[1]{\textbf{\color{navy}#1}}
+
+\begin{document}
+
+% 1 ------------------------------------------------------------------
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \vfill
+  {\color{navy}\fontsize{38}{42}\selectfont\bfseries CovAgent\par}
+  \vspace{0.3em}
+  {\Large Coverage AI Agent\par}
+  \vspace{0.6em}{\color{amber}\rule{3em}{3pt}}\par\vspace{0.8em}
+  {\large Minh Nguyen (mn\_team)\par}
+  {\small\color{gray} SE 333 Software Testing, DePaul University\par}
+  \vfill
+\end{frame}}
+
+% 2 ------------------------------------------------------------------
+\begin{frame}{Table of contents}
+  \begin{columns}[T]
+    \column{0.45\textwidth}
+    \begin{enumerate}
+      \item Project Overview
+      \item About the LLM Application
+      \item Tech Stack
+      \item Test Agent
+    \end{enumerate}
+    \column{0.45\textwidth}
+    \begin{enumerate}\setcounter{enumi}{4}
+      \item Demonstration
+      \item Design Decisions
+      \item Challenges \& Future Work
+      \item What I Am Proud Of
+    \end{enumerate}
+  \end{columns}
+\end{frame}
+
+% 3 ------------------------------------------------------------------
+\begin{frame}{Project overview}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item \lead{Goal:} build an AI agent that uses the Model Context Protocol (MCP) to generate executable test cases that achieve 100\% branch and line coverage.
+    \item \lead{Sprint 1:} set up the MCP server with FastMCP, connect it to VS Code Copilot Chat, and write instructions that tell the AI what to do and automate the creation of test cases.
+    \item \lead{Sprint 2:} extend and test an LLM-enabled Spring Boot chatbot; apply the testing agent and research strategies for evaluating LLM behavior.
+    \item \lead{Sprint 3:} final documentation, evaluation, and presentation.
+  \end{itemize}
+\end{frame}
+
+% 4 ------------------------------------------------------------------
+\begin{frame}{About the LLM application I built}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item \lead{Stack:} Python 3.12.7 managed by uv, JaCoCo, Docker, and Maven. The agent uses the GPT-5.2 model.
+    \item \lead{SE333-Demo:} a client workspace for running the agent. It connects to the MCP server, interacts with the client, and creates test cases with the goal of reaching 100\% branch and line coverage.
+    \item \lead{SSE transport:} serves as the endpoint for the connection.
+    \item \lead{Function:} the LLM follows the instructions in \texttt{.github/prompts/tester.prompt.md} to read coverage feedback, write code, and debug until it reaches 100\% branch and line coverage.
+  \end{itemize}
+\end{frame}
+
+% 5 ------------------------------------------------------------------
+\begin{frame}{Demonstration}
+  \small These screenshots are from my demo, in which the LLM writes test cases for one of my earlier assignments to bring it to 100\% branch and line coverage.\par\vspace{0.5em}
+  \centering
+  \includegraphics[width=0.32\linewidth,height=0.68\textheight,keepaspectratio]{image1.png}\hfill
+  \includegraphics[width=0.32\linewidth,height=0.68\textheight,keepaspectratio]{image2.png}\hfill
+  \includegraphics[width=0.32\linewidth,height=0.68\textheight,keepaspectratio]{image3.png}
+\end{frame}
+
+% 6 ------------------------------------------------------------------
+\begin{frame}{Design decisions}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item \lead{MCP transport selection:} SSE transport, because the Copilot Chat extension requires a URL-based connection.
+    \item \lead{Deterministic LLM mocking:} a deterministic stub in unit tests eliminates the potential for flaky tests.
+    \item \lead{Version-control workflow:} each sprint has its own branch (sprint1, sprint2, sprint3), which keeps an auditable history.
+    \item \lead{Development efficiency:} YOLO mode (auto-approve) is enabled in VS Code, so the agent can run tools without manual approval for every action.
+  \end{itemize}
+\end{frame}
+
+% 7 ------------------------------------------------------------------
+\begin{frame}{Challenges}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item The main challenge was the setup. It was tricky and confusing at first, but I managed to get everything working.
+    \item When the AI pushed code to my GitHub repository, it caused problems such as pushing to the wrong branch or making a mess of the repository. I think code should still be pushed to the repository manually.
+    \item The AI ran out of tokens quickly, and I am looking for ways to reduce how many tokens it consumes during interaction.
+  \end{itemize}
+\end{frame}
+
+% 8 ------------------------------------------------------------------
+\begin{frame}{Future enhancements}
+  \begin{itemize}\setlength{\itemsep}{0.55em}\small
+    \item Make the agent smarter by having it identify the structure of the codebase, so it knows what the user is working on and what their goal is, avoiding hallucinations. Add an option for the user to talk with the AI about the issue they are facing, so it knows what to do.
+    \item Build a web UI so the tool can be used outside the IDE chat view. If the AI is going to change the codebase structure, it must ask the user for confirmation first, so it cannot accidentally delete or break the codebase.
+    \item Add a mechanism that detects data or details that might be sensitive and asks the user whether they want to share them with the model.
+    \item Keep the AI on task and on topic, and read more relevant research papers and documentation to add useful capabilities, rather than building another ChatGPT or Claude clone.
+  \end{itemize}
+\end{frame}
+
+% 9 ------------------------------------------------------------------
+\begin{frame}{What am I proud of?}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \item I am proud that the AI can help me write test cases that cover the majority of branches and lines.
+    \item It can also help me write simple lines of code and test cases. It gave me more ideas for my project, and I think of it as a personal assistant, like J.A.R.V.I.S.\ in the \emph{Iron Man} movies.
+  \end{itemize}
+\end{frame}
+
+\end{document}

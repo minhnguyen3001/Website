@@ -1,3 +1,5 @@
+import { asset } from "@/lib/site";
+
 // The project database. To add a project, append one object; the home page, /projects,
 // the case-study route and the technical map all read from this list.
 
@@ -22,9 +24,13 @@ export type Project = {
   tech: string[];
   repo?: string;
   demo?: string;
+  /** PDFs shown as buttons in the project window (sources and build script in /latex). */
+  documents?: { label: string; href: string }[];
   /** Image (or poster frame) shown in the project window; `video` makes it a silent looping clip. */
-  media?: { src: string; alt: string; caption: string; width: number; height: number; video?: string };
+  media?: { src: string; alt: string; caption: string; width: number; height: number; video?: string; href?: string };
   /** Card content, written for readers with no technical background. */
+  /** Optional project logo (e.g. the app's own favicon); falls back to `icon`. */
+  logo?: string;
   icon: "city" | "health" | "chart3d" | "agent" | "stocks" | "bike" | "plant";
   plain: string;
   flow?: string[];
@@ -47,6 +53,7 @@ export const projects: Project[] = [
   {
     slug: "ptah",
     icon: "city",
+    logo: asset("/projects/ptah-logo.svg"),
     plain:
       "Pick almost any city on Earth, redesign its real streets in 3D, and watch thousands of simulated people change how they get around. Runs free in your browser.",
     facts: {
@@ -70,12 +77,12 @@ export const projects: Project[] = [
     repo: gh("Ptah"),
     demo: "https://minhnguyen3001.github.io/Ptah/",
     media: {
-      src: "/projects/ptah.jpg",
-      video: "/projects/ptah.webm",
+      src: asset("/projects/ptah.jpg"),
+      video: asset("/projects/ptah.webm"),
       width: 960,
       height: 570,
       alt: "Animated aerial view of Chicago's Loop in Ptah, with streets coloured by simulated traffic",
-      caption: "Chicago's Loop with the simulation running at 60× speed while the camera turns. Streets are coloured by traffic, green flowing to red jammed. Recorded from the live demo.",
+      caption: "Chicago's Loop with the simulation running at 20× speed: the camera slowly orbits, zooms in, then pulls back out. Streets are coloured by traffic, green flowing to red jammed. Recorded from the live demo.",
     },
     study: {
       problem:
@@ -118,11 +125,12 @@ export const projects: Project[] = [
   {
     slug: "chw-readmission",
     media: {
-      src: "/projects/caurs-2025-poster.jpg",
+      src: asset("/projects/caurs-2025-poster.jpg"),
+      href: asset("/docs/caurs-2025-poster.pdf"),
       width: 2400,
-      height: 1965,
+      height: 2060,
       alt: "Research poster: Leveraging Community Health Worker notes to supplement tabular features and improve the classification of emergency department readmissions",
-      caption: "Poster presented at the Chicago Area Undergraduate Research Symposium, 19 April 2025. Click to open full size. Co-authors' email addresses removed.",
+      caption: "Poster presented at the Chicago Area Undergraduate Research Symposium, 19 April 2025. Click to open the PDF.",
     },
     icon: "health",
     plain:
@@ -147,6 +155,10 @@ export const projects: Project[] = [
     featured: true,
     tech: ["Python", "pandas", "Jupyter", "Hugging Face Transformers", "Large language models", "Yule's Q"],
     repo: gh("SUHI_Synthetic"),
+    documents: [
+      { label: "Poster", href: asset("/docs/caurs-2025-poster.pdf") },
+      { label: "Abstract", href: asset("/docs/caurs-2025-abstract.pdf") },
+    ],
     study: {
       problem:
         "Thirty-day ED readmission is a key quality measure. Community Health Workers follow up with patients after discharge and write free-text notes, but those notes are sparse, inconsistently structured and unlabelled, so earlier predictive models left them out.",
@@ -248,6 +260,7 @@ export const projects: Project[] = [
     featured: true,
     tech: ["Python", "FastMCP", "Model Context Protocol", "Java", "Spring Boot", "JUnit 5", "Mockito", "JaCoCo", "Docker"],
     repo: gh("Software_Testing_Automation_Tool"),
+    documents: [{ label: "Presentation", href: asset("/docs/covagent-presentation.pdf") }],
     study: {
       problem:
         "Two open questions in one project: can an agent test conventional code well, and how do you test the parts of a system that are themselves driven by an LLM?",
@@ -294,6 +307,10 @@ export const projects: Project[] = [
     featured: true,
     tech: ["R", "R Markdown", "K-means", "PCA", "Random forests", "Decision trees", "caret", "pROC"],
     repo: gh("S-P500_Stocks_Analysis"),
+    documents: [
+      { label: "Report", href: asset("/docs/sp500-report.pdf") },
+      { label: "Discussion", href: asset("/docs/sp500-discussion.pdf") },
+    ],
     study: {
       problem:
         "Sector labels describe what a company does. Do its financial and firm-level numbers, such as market cap, EBITDA, revenue growth and head count, carry enough signal to recover that label?",

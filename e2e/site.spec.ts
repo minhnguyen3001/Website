@@ -19,7 +19,7 @@ async function noHorizontalOverflow(page: Page) {
 
 test("home renders every section without errors", async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.name);
   await expect(page.getByRole("img", { name: `Portrait of ${profile.name}` })).toBeVisible();
   for (const id of ["projects", "research", "experience", "education", "stack"]) {
@@ -30,13 +30,13 @@ test("home renders every section without errors", async ({ page }) => {
 });
 
 test("experience is ordered by end date, current role first", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const titles = await page.locator("#experience h3").allInnerTexts();
   expect(titles).toEqual(["Class Grader", "Audit Intern", "Research Group Member, VIDA Lab", "Research Assistant, Motorola Solutions Foundation Scholars Program"]);
 });
 
 test("theme switch toggles light mode and remembers it", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const html = page.locator("html");
   await expect(html).not.toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch between light and dark mode" }).click();
@@ -48,16 +48,16 @@ test("theme switch toggles light mode and remembers it", async ({ page }) => {
 });
 
 test("all routes respond and unknown slugs 404", async ({ request }) => {
-  for (const path of ["/", "/projects", ...studies.map((p) => `/projects/${p.slug}`), "/sitemap.xml", "/robots.txt", "/opengraph-image", "/icon.svg"]) {
+  for (const path of ["./", "projects/", ...studies.map((p) => `projects/${p.slug}/`), "sitemap.xml", "robots.txt", "og.png", "icon.svg", ...projects.flatMap((p) => (p.documents ?? []).map((d) => d.href))]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  expect((await request.get("/projects/does-not-exist")).status()).toBe(404);
+  expect((await request.get("projects/does-not-exist/")).status()).toBe(404);
 });
 
 test("case studies render with working repo and demo links", async ({ page }) => {
   const errors = trackErrors(page);
   for (const p of studies) {
-    await page.goto(`/projects/${p.slug}`);
+    await page.goto(`projects/${p.slug}/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
     if (p.repo) await expect(page.locator("main").getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", p.repo);
     if (p.demo) await expect(page.getByRole("link", { name: /Live demo/ })).toHaveAttribute("href", p.demo);
@@ -67,7 +67,7 @@ test("case studies render with working repo and demo links", async ({ page }) =>
 });
 
 test("social links point at the right profiles and open safely", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const links = page.locator('a[href*="github.com"], a[href*="linkedin.com"]');
   const n = await links.count();
   expect(n).toBeGreaterThanOrEqual(6);
@@ -84,13 +84,13 @@ test("resume is served as a PDF and the button downloads it", async ({ page, req
   const res = await request.get(profile.resume);
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("application/pdf");
-  await page.goto("/");
+  await page.goto("./");
   const [download] = await Promise.all([page.waitForEvent("download"), page.locator("main").getByRole("link", { name: "Resume", exact: true }).click()]);
   expect(download.suggestedFilename()).toBe("Minh_Nguyen_Resume.pdf");
 });
 
 test("navigation moves between sections and pages", async ({ page }) => {
-  await page.goto("/projects");
+  await page.goto("projects/");
   if (isMobile(page)) {
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("navigation", { name: "Primary mobile" }).getByRole("link", { name: "Research" }).click();
@@ -101,11 +101,11 @@ test("navigation moves between sections and pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/#research$/);
   await expect(page.locator("#research-title")).toBeInViewport();
   await page.getByRole("link", { name: /See all \d+ projects/ }).click();
-  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page).toHaveURL(/\/projects\/$/);
 });
 
 test("project filter shows only the chosen category", async ({ page }) => {
-  await page.goto("/projects");
+  await page.goto("projects/");
   await expect(page.locator("article")).toHaveCount(projects.length);
   for (const c of categories) {
     const filter = page.getByRole("group", { name: "Filter projects by category" });
@@ -116,26 +116,27 @@ test("project filter shows only the chosen category", async ({ page }) => {
 });
 
 test("clicking a project card opens its details in a window", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   const card = page.locator("#projects article").first();
   await card.click({ position: { x: 40, y: 220 } });
   const dialog = page.getByRole("dialog", { name: "Ptah" });
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
   await expect(dialog.getByRole("heading", { name: "At a glance" })).toBeVisible();
-  await expect(dialog.locator("video")).toHaveAttribute("src", "/projects/ptah.webm");
+  await expect(dialog.locator("video")).toHaveAttribute("src", projects[0].media!.video!);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
   await page.getByRole("button", { name: "Project details" }).first().click();
   const research = page.getByRole("dialog", { name: "Health-worker notes and ER readmissions" });
   await expect(research.getByRole("img", { name: /Research poster/ })).toBeVisible();
+  await expect(research.getByRole("link", { name: "Poster", exact: true })).toHaveAttribute("href", projects[1].documents![0].href);
   await research.getByRole("button", { name: "Close project details" }).click();
   await expect(research).toBeHidden();
 });
 
 test("technical map highlights what a project connects to", async ({ page }) => {
-  await page.goto("/projects#map");
+  await page.goto("projects/#map");
   const map = page.locator("#map");
   await map.getByRole("button", { name: "Ptah", exact: true }).click();
   await expect(map.getByRole("button", { name: "Ptah", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -147,7 +148,7 @@ for (const width of [390, 768, 1280, 1680]) {
   test(`layout holds at ${width}px and screenshots are saved`, async ({ page }, info) => {
     test.skip(info.project.name !== "desktop", "viewport sweep runs once");
     await page.setViewportSize({ width, height: 900 });
-    for (const [name, path] of [["home", "/"], ["projects", "/projects"], ["ptah", "/projects/ptah"]] as const) {
+    for (const [name, path] of [["home", "./"], ["projects", "projects/"], ["ptah", "projects/ptah/"]] as const) {
       await page.goto(path);
       await noHorizontalOverflow(page);
       await page.screenshot({ path: `e2e/screenshots/${name}-${width}.png`, fullPage: true });

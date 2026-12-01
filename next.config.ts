@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
-// Fully static site: Cache Components / Partial Prefetching are off so unknown
-// project slugs return a real 404 (with them on, the shell streams a 200 first).
+// Fully static site, exported to out/ and served by GitHub Pages.
+// NEXT_PUBLIC_BASE_PATH is "/Website" in the Pages build (a project site lives under /<repo>/).
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true, // /projects/ptah/ -> projects/ptah/index.html, which any static host serves
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  images: { unoptimized: true }, // no image server on a static host
   devIndicators: false,
   turbopack: {
     rules: {

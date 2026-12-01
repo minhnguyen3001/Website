@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { OpenProjectButton, ProjectGrid } from "@/components/ProjectCard";
 import { Section, Tags } from "@/components/Section";
+import { asset } from "@/lib/site";
 import { education, experience, profile, research, skills } from "@/data/profile";
 import { featured, getProject, projects } from "@/data/projects";
 
@@ -15,7 +16,7 @@ export default function Home() {
       <section className="mx-auto max-w-[68rem] px-6 pb-12 pt-28 sm:px-10 md:pb-16 md:pt-32 lg:px-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
           <Image
-            src="/minh-nguyen.jpg"
+            src={asset("/minh-nguyen.jpg")}
             alt={`Portrait of ${profile.name}`}
             width={400}
             height={400}

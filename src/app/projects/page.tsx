@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { Section } from "@/components/Section";
 import { TechMap } from "@/components/TechMap";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Projects",
   description: "Every project by Minh Nguyen across AI and machine learning, intelligent systems, data science, software engineering and research.",
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: `${siteUrl}/projects/` },
 };
 
 export default function ProjectsPage() {

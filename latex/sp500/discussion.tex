@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\input{../style.tex}
+\fancyhead[L]{\small\sffamily U.S. Stock Market Analysis: Discussion}
+\fancyhead[R]{\small\sffamily Minh Nguyen}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{accent} U.S. Stock Market Analysis}\\[0.4em]
+  {\sffamily\large Discussion of results}\\[0.6em]
+  {\sffamily Minh Nguyen}\\[0.3em]
+  {\small Dataset: \url{https://www.kaggle.com/datasets/andrewmvd/sp-500-stocks}}
+\end{center}
+\thispagestyle{empty}
+
+\section{Data gathering and integration}
+\begin{itemize}
+  \item The dataset is the S\&P 500 Companies dataset from Kaggle. It contains financial and organizational information for 502 companies listed in the S\&P 500 index.
+  \item There are 502 rows, 15 columns, 11 sectors, and 6 numerical variables in this dataset.
+  \item Numerical variables: Current Price, Market Cap, EBITDA, Revenue Growth, Full-time Employees, Index Weight.
+  \item Categorical variables: Sector, Industry, Exchange, Country, State.
+  \item The \texttt{Longbusinesssummary} column was dropped because it contained unstructured free text with no useful information for the analysis.
+\end{itemize}
+
+\section{Data exploration}
+\begin{itemize}
+  \item Technology is the most represented sector with 82 companies, followed by Industrials (70), Financial Services (67), and Healthcare (62). Energy, Communication Services, and Basic Materials each have only 22 companies. Most companies trade on the NYSE (NYQ, 348) or the NASDAQ (NMS, 152); the rest trade on other exchanges.
+  \item All numerical variables showed strong right skew before transformation. Market cap, EBITDA, and employee count had extreme right tails. Log transformations revealed more interpretable distributions for market cap, price, and employee count. Revenue growth was centered near zero with a few large positive outliers.
+  \item Market Cap vs.\ EBITDA: $r = 0.86$, meaning larger companies generate more operating profit.
+  \item Market Cap vs.\ Weight: $r = 1.00$; index weight is derived from market cap.
+  \item Current Price is essentially uncorrelated with everything (all $r < 0.05$), confirming that stock price is not informative about company size.
+  \item Revenue Growth shows weak correlations across the matrix.
+\end{itemize}
+
+\section{Data cleaning}
+Boxplots before cleaning showed extreme outliers. Boxplots after cleaning confirmed a substantially reduced spread.
+
+\section{Data preprocessing}
+All six numerical variables were scaled to $[0, 1]$.
+
+\section{Clustering}
+\begin{itemize}
+  \item The elbow plot of total within-cluster sum of squares for $k = 1$ to $k = 10$ showed a gradual curve without a sharp bend. The rate of decrease visibly slowed after $k = 7$.
+  \item PCA: the most visually distinct clusters in PCA space corresponded to mega-cap companies, which stood apart due to their extreme market cap and EBITDA.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Cluster} & \textbf{Composition} \\
+  \midrule
+  8 & Dominated by Technology (30 of 67 companies) \\
+  2 & Concentrated in Financial Services (21 of 49) \\
+  7 & Energy (16 of 70) \\
+  3 & 180 companies spanning Industrials, Healthcare, and Consumer sectors \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+This shows that K-Means groups companies by size rather than by sector. Many sectors are financially indistinguishable using only market cap, EBITDA, and growth rate.
+
+\section{Classification}
+\begin{itemize}
+  \item \textbf{Model 1, Decision Tree:} the complexity parameter $cp$ was searched across $0.001$--$0.05$; the best value was $cp = 0.011$. The tree primarily split on \texttt{Fulltimeemployees\_norm}, \texttt{State\_CA}, \texttt{Marketcap\_norm}, and \texttt{Revenuegrowth\_norm}.
+  \item \textbf{Model 2, Random Forest:} best $mtry = 4$. Variable importance showed \texttt{Fulltimeemployees\_norm} and \texttt{Ebitda\_norm} as the most predictive, followed by \texttt{Revenuegrowth\_norm} and \texttt{Currentprice\_norm}. Geographic features (\texttt{State\_CA}, \texttt{State\_NY}) contributed far less.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Best parameter} & \textbf{CV accuracy} & \textbf{Test accuracy} \\
+  \midrule
+  Decision Tree & $cp = 0.011$ & 31.59\% & 32.99\% \\
+  Random Forest & $mtry = 4$ & 37.30\% & 38.14\% \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Random Forest therefore performs better.
+
+\section{Evaluation}
+\begin{itemize}
+  \item \textbf{Growth:} Technology, Consumer Cyclical, Communication Services, Financial Services, and Industrials (296 companies).
+  \item \textbf{Defensive:} Healthcare, Consumer Defensive, Utilities, Real Estate, Energy, and Basic Materials (206 companies).
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  \textbf{Metric} & \textbf{Formula} & \textbf{Value} \\
+  \midrule
+  Precision & $TP / (TP + FP) = 44 / 64$ & 0.6875 \\
+  Recall & $TP / (TP + FN) = 44 / 59$ & 0.7458 \\
+  F1 score & $2PR / (P + R)$ & 0.7154 \\
+  Accuracy & $(TP + TN) / 100 = 65 / 100$ & 0.65 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item The ROC curve lies above the diagonal random baseline, confirming genuine discriminative ability. An AUC of 0.50 corresponds to random guessing and 1.0 to a perfect model; an AUC of 0.66 indicates moderate but meaningful discrimination between Growth and Defensive sectors.
+  \item Accuracy (65\%) treats all errors equally and gives a single number. The model has higher recall (0.75) than precision (0.69), meaning it is better at catching actual Growth companies than at avoiding false alarms. Of 59 true Growth companies, 44 were correctly identified, but 20 Defensive companies were falsely predicted as Growth.
+  \item The AUC of 0.66 shows the model has a real predictive signal even though accuracy is only 65\%.
+\end{itemize}
+
+\section{Report}
+The most striking finding was how difficult it is to predict a company's sector from financial metrics alone. Random Forest achieved 38\% accuracy across 11 classes: sector membership is largely determined by what a company does, not merely by its size or profitability.
+
+The cluster-versus-sector heatmap revealed that K-Means primarily created size-based groupings rather than sector-based ones. The most interpretable cluster was the mega-cap technology group, which stood clearly apart in PCA space due to its extraordinary market cap and EBITDA. The remaining $\sim$490 companies were far more difficult to separate.
+
+The Random Forest importance plot showed that full-time employee count and EBITDA were the most predictive features. This reflects that Consumer Cyclical and Industrials companies tend to be labor-intensive, while Technology companies tend toward high EBITDA per employee.
+
+The AUC of 0.66 and the precision/recall breakdown showed that the model has real discriminative power that a single accuracy number obscures. The higher recall than precision reflects the class imbalance (296 Growth vs.\ 206 Defensive) and offers actionable insight into how the model errs.
+
+\end{document}

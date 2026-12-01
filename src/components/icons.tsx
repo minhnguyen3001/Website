@@ -38,6 +38,15 @@ export const CloseIcon = (p: P) => <Stroke {...p} d="M6 6l12 12M18 6 6 18" />;
 export const CopyIcon = (p: P) => <Stroke {...p} d="M9 9h11v11H9zM5 15H4V4h11v1" />;
 export const CheckIcon = (p: P) => <Stroke {...p} d="M5 12.5l4.5 4.5L19 7" />;
 
+// Small red "PDF" document mark for document buttons.
+export const PdfIcon = ({ className }: P) => (
+  <svg viewBox="0 0 20 24" width="16" height="19" aria-hidden focusable={false} className={className}>
+    <path d="M3 0h10l7 7v15a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#E5484D" />
+    <path d="M13 0v5a2 2 0 0 0 2 2h5z" fill="#F7A3A5" />
+    <text x="10.5" y="18.2" textAnchor="middle" fontSize="6.4" fontWeight="700" fill="#fff" fontFamily="Arial, Helvetica, sans-serif">PDF</text>
+  </svg>
+);
+
 export const SunIcon = (p: P) => (
   <Stroke {...p} d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
 );
