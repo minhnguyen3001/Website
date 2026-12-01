@@ -14,8 +14,8 @@ const GLYPHS: Record<Project["icon"], string> = {
 
 export function ProjectIcon({ icon }: { icon: Project["icon"] }) {
   return (
-    <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-rule bg-night text-sodium">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-rule bg-night text-sodium">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d={GLYPHS[icon]} />
       </svg>
     </span>
@@ -26,7 +26,7 @@ export function Facts({ p }: { p: Project }) {
   return (
     <div>
       {p.flow && (
-        <ol className="mb-4 flex flex-wrap items-center gap-1.5 text-sm" aria-label="Process">
+        <ol className="mb-3 flex flex-wrap items-center gap-1.5 text-[0.8rem]" aria-label="Process">
           {p.flow.map((step, i) => (
             <li key={step} className="flex items-center gap-1.5">
               <span className="rounded-md border border-rule px-2 py-0.5 text-ink">{step}</span>
@@ -37,7 +37,7 @@ export function Facts({ p }: { p: Project }) {
       )}
       <h4 className="font-medium text-ink">{p.facts.title}</h4>
       {p.facts.list && (
-        <ul className="mt-2 space-y-1.5 text-haze">
+        <ul className="mt-1.5 space-y-1 text-haze">
           {p.facts.list.map((x) => (
             <li key={x} className="relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:size-1 before:rounded-full before:bg-sodium/80">
               {x}
@@ -46,14 +46,14 @@ export function Facts({ p }: { p: Project }) {
         </ul>
       )}
       {p.facts.table && (
-        <table className="mt-2 w-full text-[0.95rem]">
+        <table className="mt-1.5 w-full">
           <tbody>
             {p.facts.table.map(([k, v]) => (
               <tr key={k} className="border-b border-rule last:border-0">
-                <th scope="row" className="py-2 pr-3 text-left font-normal text-haze">
+                <th scope="row" className="py-1.5 pr-3 text-left font-normal text-haze">
                   {k}
                 </th>
-                <td className="py-2 text-right text-ink">{v}</td>
+                <td className="py-1.5 text-right text-ink">{v}</td>
               </tr>
             ))}
           </tbody>
@@ -67,15 +67,15 @@ export function Facts({ p }: { p: Project }) {
 export function ProjectCard({ p }: { p: Project }) {
   return (
     <article
-      className={`group relative flex h-full flex-col rounded-2xl border border-rule bg-deep/60 p-6 leading-relaxed transition-colors sm:p-9 ${
+      className={`group relative flex h-full flex-col rounded-xl border border-rule bg-deep/60 p-5 text-[0.95rem] leading-relaxed transition-colors ${
         p.study ? "focus-within:border-sodium hover:border-sodium/60 hover:bg-deep" : ""
       }`}
     >
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <ProjectIcon icon={p.icon} />
-        <h3 className="text-xl font-semibold leading-tight tracking-[-0.01em] text-ink">
+        <h3 className="text-[1.05rem] font-semibold leading-snug text-ink">
           {p.study ? (
-            <Link href={`/projects/${p.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl">
+            <Link href={`/projects/${p.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-xl">
               {p.title.split(" ").slice(0, -1).join(" ")}{" "}
               <span className="whitespace-nowrap">
                 {p.title.split(" ").at(-1)}
@@ -89,11 +89,11 @@ export function ProjectCard({ p }: { p: Project }) {
           )}
         </h3>
       </div>
-      <p className="mt-6 text-haze">{p.plain}</p>
-      <div className="mt-8">
+      <p className="mt-4 text-haze">{p.plain}</p>
+      <div className="mt-5">
         <Facts p={p} />
       </div>
-      <div className="mt-auto pt-9">
+      <div className="mt-auto pt-5">
         <Tags items={p.tags} />
         {!p.study && <p className="mt-4 text-sm text-haze/80">From my resume. No public code or detail page yet.</p>}
       </div>
@@ -103,7 +103,7 @@ export function ProjectCard({ p }: { p: Project }) {
 
 export function ProjectGrid({ items }: { items: Project[] }) {
   return (
-    <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {items.map((p) => (
         <ProjectCard key={p.slug} p={p} />
       ))}

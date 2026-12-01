@@ -67,7 +67,7 @@ export function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-deep focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-[78rem] items-center justify-between px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto flex h-16 max-w-[68rem] items-center justify-between px-6 sm:px-10 lg:px-16">
         <Link href="/" className="flex items-center gap-3 whitespace-nowrap font-semibold tracking-tight text-ink" onClick={() => setOpen(false)}>
           <Monogram className="size-8" />
           {profile.name}

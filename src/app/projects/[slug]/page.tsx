@@ -7,7 +7,7 @@ import { Facts, ProjectIcon } from "@/components/ProjectCard";
 import { Tags } from "@/components/Section";
 import { getProject, projects } from "@/data/projects";
 
-// Only slugs with a case study exist; anything else is a 404.
+// Only projects with a detail page exist; anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -27,15 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-rule py-12 md:grid-cols-[14rem_1fr] md:gap-12">
-      <h2 className="text-xl font-semibold text-ink">{title}</h2>
-      <div className="max-w-[44rem] text-ink/85">{children}</div>
+    <section className="grid gap-3 border-t border-rule py-7 md:grid-cols-[12rem_1fr] md:gap-10">
+      <h2 className="text-lg font-semibold text-ink">{title}</h2>
+      <div className="max-w-[44rem] text-[0.95rem] leading-relaxed text-ink/85">{children}</div>
     </section>
   );
 }
 
 const List = ({ items }: { items: string[] }) => (
-  <ul className="space-y-3">
+  <ul className="space-y-2">
     {items.map((x) => (
       <li key={x} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-haze">
         {x}
@@ -53,7 +53,7 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
   const next = withStudy[(idx + 1) % withStudy.length];
 
   return (
-    <article className="mx-auto max-w-[78rem] px-6 pb-24 pt-32 sm:px-10 lg:px-16">
+    <article className="mx-auto max-w-[68rem] px-6 pb-24 pt-32 sm:px-10 lg:px-16">
       <Link href="/projects" className="link text-sm text-haze">
         All projects
       </Link>
@@ -62,9 +62,9 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
           {p.year}. {p.status}.
         </p>
         <div className="mt-6"><ProjectIcon icon={p.icon} /></div>
-        <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.03em] text-ink md:text-7xl">{p.title}</h1>
-        <p className="mt-5 text-xl text-ink/85 md:text-2xl">{p.tagline}</p>
-        <p className="mt-4 max-w-3xl text-lg text-haze">{p.plain}</p>
+        <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-5xl">{p.title}</h1>
+        <p className="mt-3 text-lg text-ink/85 md:text-xl">{p.tagline}</p>
+        <p className="mt-3 max-w-3xl text-haze">{p.plain}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {p.demo && (
             <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-sodium px-6 py-3 font-medium text-night hover:opacity-90">
@@ -80,13 +80,13 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
       </header>
 
       {p.thumbnail && (
-        <figure className="mt-14">
+        <figure className="mt-10">
           <Image src={p.thumbnail.src} alt={p.thumbnail.alt} width={1600} height={1000} sizes="(min-width: 1440px) 1340px, 100vw" className="w-full rounded-xl border border-rule" priority />
           <figcaption className="mt-3 text-sm text-haze">{p.thumbnail.alt}. Captured from the live demo.</figcaption>
         </figure>
       )}
 
-      <div className="mt-14">
+      <div className="mt-10">
         <Block title="At a glance">
           <Facts p={p} />
         </Block>
@@ -130,8 +130,8 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         </Block>
       </div>
 
-      <nav aria-label="Next case study" className="mt-10 border-t border-rule pt-10">
-        <p className="text-sm text-haze">Next case study</p>
+      <nav aria-label="Next project" className="mt-10 border-t border-rule pt-10">
+        <p className="text-sm text-haze">Next project</p>
         <Link href={`/projects/${next.slug}`} className="mt-2 inline-block text-3xl font-semibold tracking-[-0.02em] text-ink transition-colors hover:text-sodium md:text-4xl">
           {next.title}
         </Link>

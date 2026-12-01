@@ -16,21 +16,21 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="mx-auto max-w-[78rem] px-6 sm:px-10 lg:px-16"
+      className="mx-auto max-w-[68rem] px-6 sm:px-10 lg:px-16"
     >
-      <div className="border-t border-rule/50 py-24 md:py-32">
+      <div className="border-t border-rule/50 py-14 md:py-16">
         <h2
           id={`${id}-title`}
-          className="text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl"
+          className="text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl"
         >
           {title}
         </h2>
         {intro && (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-haze">
+          <p className="mt-2 max-w-2xl text-haze">
             {intro}
           </p>
         )}
-        <div className="mt-14">{children}</div>
+        <div className="mt-7">{children}</div>
       </div>
     </section>
   );
@@ -44,11 +44,11 @@ export function Tags({
   className?: string;
 }) {
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-1.5 ${className}`}>
       {items.map((t) => (
         <li
           key={t}
-          className="rounded-full border border-rule px-3 py-0.5 text-sm text-haze"
+          className="rounded-full border border-rule px-2.5 py-0.5 text-[0.8rem] text-haze"
         >
           {t}
         </li>

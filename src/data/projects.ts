@@ -47,7 +47,7 @@ export const projects: Project[] = [
     slug: "ptah",
     icon: "city",
     plain:
-      "Pick almost any city on Earth and walk its real streets and buildings in 3D. Add a road, a bus line or new homes, and watch thousands of simulated people change how they get around. It runs free in your web browser.",
+      "Pick almost any city on Earth, redesign its real streets in 3D, and watch thousands of simulated people change how they get around. Runs free in your browser.",
     facts: {
       title: "What you can do",
       list: [
@@ -111,13 +111,13 @@ export const projects: Project[] = [
     slug: "chw-readmission",
     icon: "health",
     plain:
-      "Hospitals want fewer patients back in the emergency room within a month. Community health workers note what patients need, like food or a ride to appointments. This research asked whether those notes can help predict who comes back.",
+      "Community health workers note what patients need, like food or a ride. This research asked whether those notes can predict who returns to the ER within a month.",
     facts: {
       title: "What we found",
       table: [
         ["Patients studied", "2,177"],
         ["Had a needs note", "441"],
-        ["Readmitted, food-note group", "23%"],
+        ["Readmitted (food group)", "23%"],
         ["Presented at", "CAURS 2025"],
       ],
     },
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     slug: "neurobazaar",
     icon: "chart3d",
     plain:
-      "A website where researchers explore large scientific datasets as live, interactive charts and 3D views. I built the sign-in and security layer, so many people can use it at once without seeing each other's work.",
+      "A website where researchers explore big scientific datasets as live charts and 3D views. I built its sign-in and security, so many people can use it at once.",
     facts: {
       title: "What I built",
       list: [
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     slug: "mcp-testing-agent",
     icon: "agent",
     plain:
-      "An AI assistant that tests software on its own. It writes tests, runs them, checks which parts of the code are still untested, and keeps going until the gaps close.",
+      "An AI assistant that writes software tests, runs them, finds what is still untested, and repeats until the gaps close.",
     flow: ["Write tests", "Run", "Measure coverage", "Repeat"],
     facts: {
       title: "How it works",
@@ -258,7 +258,7 @@ export const projects: Project[] = [
     slug: "sp500-analysis",
     icon: "stocks",
     plain:
-      "Can you tell what industry a company is in from its financial numbers alone? I tested it on every company in the S&P 500 with machine learning. The honest answer: only partly, and the analysis shows why.",
+      "Can you tell a company's industry from its financial numbers alone? I tested it on every S&P 500 company with machine learning.",
     facts: {
       title: "Results",
       table: [
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     slug: "seoul-bike-demand",
     icon: "bike",
     plain:
-      "How many bikes will people rent in Seoul next hour? A model that predicts demand from the weather and time of day, so bikes can be waiting where people need them.",
+      "Predicts how many bikes people in Seoul will rent each hour, from the weather and the time of day.",
     facts: {
       title: "What it uses",
       list: ["Temperature, humidity and weather", "Hour of day and holidays", "Regression, adjusted for overlapping factors"],
@@ -321,7 +321,7 @@ export const projects: Project[] = [
     slug: "automated-watering",
     icon: "plant",
     plain:
-      "A small computer that waters plants by itself. Sensors check how dry the soil is, and a pump turns on only when the plants need water, so nothing is over- or under-watered.",
+      "A small computer that waters plants by itself: sensors check the soil, and a pump runs only when the plants need water.",
     facts: {
       title: "Built from",
       list: ["Raspberry Pi running Python", "Soil-moisture sensors", "A water pump it switches on and off"],

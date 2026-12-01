@@ -13,40 +13,40 @@ export default function Home() {
   return (
     <>
       {/* Intro: photo, name, links */}
-      <section className="mx-auto max-w-[78rem] px-6 pb-24 pt-36 sm:px-10 md:pb-32 md:pt-44 lg:px-16">
-        <div className="flex flex-col gap-10 sm:flex-row sm:items-center sm:gap-14">
+      <section className="mx-auto max-w-[68rem] px-6 pb-12 pt-28 sm:px-10 md:pb-16 md:pt-32 lg:px-16">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
           <Image
             src="/minh-nguyen.jpg"
             alt={`Portrait of ${profile.name}`}
             width={400}
             height={400}
             priority
-            className="size-36 shrink-0 rounded-full object-cover ring-1 ring-rule ring-offset-4 ring-offset-night md:size-52"
+            className="size-32 shrink-0 rounded-full object-cover ring-1 ring-rule ring-offset-4 ring-offset-night md:size-44"
           />
           <div>
-            <h1 className="bg-gradient-to-r from-sodium to-[#f8dcae] bg-clip-text pb-2 text-5xl font-semibold tracking-[-0.03em] text-transparent md:text-7xl">
+            <h1 className="bg-gradient-to-r from-sodium to-[#f8dcae] bg-clip-text pb-2 text-5xl font-semibold tracking-[-0.03em] text-transparent md:text-6xl">
               {profile.name}
             </h1>
             <p className="mt-3 max-w-xl text-lg leading-relaxed text-haze">{profile.intro}</p>
-            <ul className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg">
+            <ul className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
-                  <LinkedInIcon className="size-6" /> LinkedIn
+                  <LinkedInIcon className="size-5" /> LinkedIn
                 </a>
               </li>
               <li>
                 <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
-                  <GitHubIcon className="size-6" /> GitHub
+                  <GitHubIcon className="size-5" /> GitHub
                 </a>
               </li>
               <li>
                 <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
-                  <MailIcon className="size-6" /> Email
+                  <MailIcon className="size-5" /> Email
                 </a>
               </li>
               <li>
                 <a href={profile.resume} download className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
-                  <DownloadIcon className="size-6" /> Resume
+                  <DownloadIcon className="size-5" /> Resume
                 </a>
               </li>
             </ul>
@@ -54,17 +54,17 @@ export default function Home() {
         </div>
       </section>
 
-      <Section id="projects" title="Projects" intro="Click any project for the full story: the problem, how it works, results and source code.">
+      <Section id="projects" title="Projects">
         <ProjectGrid items={featured} />
-        <Link href="/projects" className="link mt-8 inline-block text-ink">
+        <Link href="/projects" className="link mt-6 inline-block text-ink">
           See all {projects.length} projects
         </Link>
       </Section>
 
-      <Section id="research" title="Research" intro="Undergraduate research at DePaul University.">
-        <div className="grid gap-8 lg:grid-cols-2">
+      <Section id="research" title="Research">
+        <div className="grid gap-4 lg:grid-cols-2">
           {research.map((r) => (
-            <article key={r.title} className="flex flex-col rounded-2xl border border-rule p-6 leading-relaxed sm:p-9">
+            <article key={r.title} className="flex flex-col rounded-xl border border-rule p-5 text-[0.95rem] leading-relaxed">
               <p className="text-sm text-haze">{r.dates}</p>
               <h3 className="mt-2 text-xl font-semibold leading-snug text-ink">{r.title}</h3>
               <p className="mt-1 text-sm text-haze">{r.program}</p>
@@ -94,16 +94,16 @@ export default function Home() {
       <Section id="experience" title="Experience">
         <ol className="divide-y divide-rule border-y border-rule">
           {experience.map((r) => (
-            <li key={r.title + r.start} className="grid gap-2 py-9 md:grid-cols-[12rem_1fr] md:gap-10">
+            <li key={r.title + r.start} className="grid gap-1 py-5 md:grid-cols-[10rem_1fr] md:gap-8">
               <p className="text-sm text-haze md:pt-1">
                 {r.start} to {r.end}
               </p>
               <div>
-                <h3 className="text-lg font-semibold text-ink">{r.title}</h3>
+                <h3 className="font-semibold text-ink">{r.title}</h3>
                 <p className="text-haze">
                   {r.org}, {r.place}
                 </p>
-                <p className="mt-3 max-w-3xl text-ink/85">{r.points[0]}</p>
+                <p className="mt-2 max-w-3xl text-[0.95rem] text-ink/85">{r.points[0]}</p>
                 <details className="mt-3">
                   <summary className="cursor-pointer text-ink marker:text-sodium">More</summary>
                   <ul className="mt-3 max-w-3xl space-y-1.5 text-haze">
@@ -122,9 +122,9 @@ export default function Home() {
       </Section>
 
       <Section id="education" title="Education">
-        <article className="rounded-2xl border border-rule p-6 leading-relaxed sm:p-9">
+        <article className="rounded-xl border border-rule p-5 text-[0.95rem] leading-relaxed sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="text-xl font-semibold text-ink">{education.school}</h3>
+            <h3 className="text-lg font-semibold text-ink">{education.school}</h3>
             <p className="text-haze">{education.graduation}</p>
           </div>
           <p className="mt-1 text-ink/90">
@@ -133,14 +133,14 @@ export default function Home() {
           <p className="text-haze">
             {education.place}. {education.honors.join(", ")}.
           </p>
-          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10">
             <div>
               <h4 className="font-medium text-ink">Relevant coursework</h4>
-              <Tags items={education.coursework} className="mt-4" />
+              <Tags items={education.coursework} className="mt-3" />
             </div>
             <div>
               <h4 className="font-medium text-ink">Activities</h4>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3 space-y-1.5">
                 {education.activities.map((a) => (
                   <li key={a.name}>
                     <span className="text-ink">{a.name}</span>
@@ -153,19 +153,19 @@ export default function Home() {
         </article>
       </Section>
 
-      <Section id="stack" title="Tech stack" intro="Languages and tools I have used in coursework, research and projects.">
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <Section id="stack" title="Tech stack">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((s) => (
-            <div key={s.group} className="rounded-2xl border border-rule p-6 sm:p-8">
-              <h3 className="font-medium text-ink">{s.group}</h3>
-              <Tags items={s.items} className="mt-4" />
+            <div key={s.group} className="rounded-xl border border-rule p-5">
+              <h3 className="text-[0.95rem] font-medium text-ink">{s.group}</h3>
+              <Tags items={s.items} className="mt-3" />
             </div>
           ))}
         </div>
       </Section>
 
       <Section id="contact" title="Contact" intro="Open to internships, research collaborations and graduate-school conversations.">
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <a href={`mailto:${profile.email}`} className="link break-all text-2xl text-ink md:text-3xl">
               {profile.email}

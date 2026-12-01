@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="border-t border-rule">
-          <div className="mx-auto flex max-w-[78rem] flex-col gap-6 px-6 py-10 text-sm text-haze sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
+          <div className="mx-auto flex max-w-[68rem] flex-col gap-6 px-6 py-10 text-sm text-haze sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
             <p>
               {profile.fullName}, {profile.location}
             </p>
