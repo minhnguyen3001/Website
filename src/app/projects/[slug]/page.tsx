@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalIcon, GitHubIcon } from "@/components/icons";
+import { Facts, ProjectIcon } from "@/components/ProjectCard";
 import { Tags } from "@/components/Section";
 import { getProject, projects } from "@/data/projects";
 
@@ -60,8 +61,10 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         <p className="text-haze">
           {p.year}. {p.status}.
         </p>
-        <h1 className="mt-3 text-5xl font-semibold leading-[1.02] tracking-[-0.03em] text-ink md:text-7xl">{p.title}</h1>
+        <div className="mt-6"><ProjectIcon icon={p.icon} /></div>
+        <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.03em] text-ink md:text-7xl">{p.title}</h1>
         <p className="mt-5 text-xl text-ink/85 md:text-2xl">{p.tagline}</p>
+        <p className="mt-4 max-w-3xl text-lg text-haze">{p.plain}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {p.demo && (
             <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-sodium px-6 py-3 font-medium text-night hover:opacity-90">
@@ -84,8 +87,11 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
       )}
 
       <div className="mt-14">
-        <Block title="Overview">
-          <p className="text-lg">{p.summary}</p>
+        <Block title="At a glance">
+          <Facts p={p} />
+        </Block>
+        <Block title="Technical summary">
+          <p>{p.summary}</p>
         </Block>
         <Block title="The problem">
           <p>{s.problem}</p>

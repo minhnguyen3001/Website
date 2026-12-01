@@ -22,7 +22,7 @@ test("home renders every section without errors", async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(profile.headline);
-  for (const id of ["about", "work", "research", "experience", "map", "skills", "education", "contact"]) {
+  for (const id of ["projects", "research", "experience", "about", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   await noHorizontalOverflow(page);
@@ -52,7 +52,7 @@ test("social links point at the right profiles and open safely", async ({ page }
   await page.goto("/");
   const links = page.locator('a[href*="github.com"], a[href*="linkedin.com"]');
   const n = await links.count();
-  expect(n).toBeGreaterThan(8);
+  expect(n).toBeGreaterThanOrEqual(8);
   for (let i = 0; i < n; i++) {
     const a = links.nth(i);
     const href = (await a.getAttribute("href"))!;
@@ -90,14 +90,24 @@ test("project filter shows only the chosen category", async ({ page }) => {
   await page.goto("/projects");
   await expect(page.locator("article")).toHaveCount(projects.length);
   for (const c of categories) {
-    await page.getByRole("button", { name: c, exact: true }).click();
-    await expect(page.getByRole("button", { name: c, exact: true })).toHaveAttribute("aria-pressed", "true");
+    const filter = page.getByRole("group", { name: "Filter projects by category" });
+    await filter.getByRole("button", { name: c, exact: true }).click();
+    await expect(filter.getByRole("button", { name: c, exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("article")).toHaveCount(projects.filter((p) => p.categories.includes(c)).length);
   }
 });
 
+test("clicking a project card opens its details", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator("#projects article").first();
+  await expect(card.locator("table, ul").first()).toBeVisible();
+  await card.click({ position: { x: 40, y: 220 } });
+  await expect(page).toHaveURL(/\/projects\/ptah$/);
+  await expect(page.getByRole("heading", { name: "At a glance" })).toBeVisible();
+});
+
 test("technical map highlights what a project connects to", async ({ page }) => {
-  await page.goto("/#map");
+  await page.goto("/projects#map");
   const map = page.locator("#map");
   await map.getByRole("button", { name: "Ptah", exact: true }).click();
   await expect(map.getByRole("button", { name: "Ptah", exact: true })).toHaveAttribute("aria-pressed", "true");

@@ -23,6 +23,12 @@ export type Project = {
   repo?: string;
   demo?: string;
   thumbnail?: { src: string; alt: string };
+  /** Card content, written for readers with no technical background. */
+  icon: "city" | "health" | "chart3d" | "agent" | "stocks" | "bike" | "plant";
+  plain: string;
+  flow?: string[];
+  facts: { title: string; list?: string[]; table?: [label: string, value: string][] };
+  tags: string[];
   /** Case-study content. Projects without it get a card but no detail page. */
   study?: {
     problem: string;
@@ -39,6 +45,18 @@ const gh = (repo: string) => `https://github.com/minhnguyen3001/${repo}`;
 export const projects: Project[] = [
   {
     slug: "ptah",
+    icon: "city",
+    plain:
+      "Pick almost any city on Earth and walk its real streets and buildings in 3D. Add a road, a bus line or new homes, and watch thousands of simulated people change how they get around. It runs free in your web browser.",
+    facts: {
+      title: "What you can do",
+      list: [
+        "Open 8 ready-made cities instantly, or search any place",
+        "Redesign roads, buildings, zoning and transit",
+        "Compare traffic, housing and access before and after",
+      ],
+    },
+    tags: ["TypeScript", "React", "three.js", "Web Workers", "OpenStreetMap"],
     title: "Ptah",
     tagline: "A real-world city simulator that runs in the browser",
     summary:
@@ -91,7 +109,20 @@ export const projects: Project[] = [
   },
   {
     slug: "chw-readmission",
-    title: "CHW notes and ED readmission",
+    icon: "health",
+    plain:
+      "Hospitals want fewer patients back in the emergency room within a month. Community health workers note what patients need, like food or a ride to appointments. This research asked whether those notes can help predict who comes back.",
+    facts: {
+      title: "What we found",
+      table: [
+        ["Patients studied", "2,177"],
+        ["Had a needs note", "441"],
+        ["Readmitted, food-note group", "23%"],
+        ["Presented at", "CAURS 2025"],
+      ],
+    },
+    tags: ["Python", "pandas", "LLMs", "Statistics"],
+    title: "Health-worker notes and ER readmissions",
     tagline: "Research on social needs and 30-day emergency department readmission",
     summary:
       "With the Sinai Urban Health Institute, I studied whether Community Health Worker resource notes about food and transportation needs carry signal for predicting 30-day readmission, and used an LLM to generate synthetic notes where real ones were sparse.",
@@ -129,6 +160,18 @@ export const projects: Project[] = [
   },
   {
     slug: "neurobazaar",
+    icon: "chart3d",
+    plain:
+      "A website where researchers explore large scientific datasets as live, interactive charts and 3D views. I built the sign-in and security layer, so many people can use it at once without seeing each other's work.",
+    facts: {
+      title: "What I built",
+      list: [
+        "Secure sign-in with tokens that expire on their own",
+        "A private, separate session for every user",
+        "Protection for services that talk to each other",
+      ],
+    },
+    tags: ["Python", "Django", "JWT", "VTK", "trame"],
     title: "Neurobazaar",
     tagline: "A browser-based scientific visualization platform, and the security layer around it",
     summary:
@@ -167,7 +210,20 @@ export const projects: Project[] = [
   },
   {
     slug: "mcp-testing-agent",
-    title: "Agentic test generation with MCP",
+    icon: "agent",
+    plain:
+      "An AI assistant that tests software on its own. It writes tests, runs them, checks which parts of the code are still untested, and keeps going until the gaps close.",
+    flow: ["Write tests", "Run", "Measure coverage", "Repeat"],
+    facts: {
+      title: "How it works",
+      list: [
+        "Opens its own branches and pull requests for every change",
+        "Tested against an AI chatbot app built in Java",
+        "Final project for DePaul's Software Testing course",
+      ],
+    },
+    tags: ["Python", "MCP", "Java", "Spring Boot", "JUnit"],
+    title: "An AI agent that writes tests",
     tagline: "An AI agent that writes tests, reads coverage and closes the gaps",
     summary:
       "A Model Context Protocol server lets a coding agent generate tests, run them, parse JaCoCo coverage and iterate, while handling its own branches and pull requests. It is pointed at an LLM-enabled Spring Boot chatbot.",
@@ -200,7 +256,20 @@ export const projects: Project[] = [
   },
   {
     slug: "sp500-analysis",
-    title: "S&P 500 clustering and sector classification",
+    icon: "stocks",
+    plain:
+      "Can you tell what industry a company is in from its financial numbers alone? I tested it on every company in the S&P 500 with machine learning. The honest answer: only partly, and the analysis shows why.",
+    facts: {
+      title: "Results",
+      table: [
+        ["Companies", "502"],
+        ["Guess the sector (11 choices)", "38%"],
+        ["Pure chance, 11 choices", "9%"],
+        ["Growth vs. defensive (2 choices)", "65%"],
+      ],
+    },
+    tags: ["R", "Random forests", "K-means", "PCA"],
+    title: "Guessing a company's industry from its numbers",
     tagline: "Can company financials alone tell you what sector a company is in?",
     summary:
       "An end-to-end R analysis of 502 S&P 500 companies: cleaning and winsorizing, K-means with PCA, and decision-tree and random-forest classifiers, ending with an honest look at why sector is hard to predict from financials.",
@@ -230,7 +299,15 @@ export const projects: Project[] = [
   },
   {
     slug: "seoul-bike-demand",
-    title: "Seoul bike-sharing demand",
+    icon: "bike",
+    plain:
+      "How many bikes will people rent in Seoul next hour? A model that predicts demand from the weather and time of day, so bikes can be waiting where people need them.",
+    facts: {
+      title: "What it uses",
+      list: ["Temperature, humidity and weather", "Hour of day and holidays", "Regression, adjusted for overlapping factors"],
+    },
+    tags: ["Regression", "Data analysis"],
+    title: "Forecasting Seoul bike rentals",
     tagline: "Forecasting hourly rentals from weather and time",
     summary:
       "A regression model on the Seoul Bike Sharing Demand dataset, using temperature, humidity, weather, time of day and holidays, with multicollinearity adjustments to inform where and when to stage bikes.",
@@ -242,6 +319,14 @@ export const projects: Project[] = [
   },
   {
     slug: "automated-watering",
+    icon: "plant",
+    plain:
+      "A small computer that waters plants by itself. Sensors check how dry the soil is, and a pump turns on only when the plants need water, so nothing is over- or under-watered.",
+    facts: {
+      title: "Built from",
+      list: ["Raspberry Pi running Python", "Soil-moisture sensors", "A water pump it switches on and off"],
+    },
+    tags: ["Raspberry Pi", "Python", "Sensors"],
     title: "Automated watering system",
     tagline: "A Raspberry Pi that waters plants when the soil says so",
     summary:

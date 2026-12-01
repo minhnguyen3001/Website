@@ -7,10 +7,10 @@ import { profile } from "@/data/profile";
 import { CloseIcon, GitHubIcon, LinkedInIcon, MenuIcon } from "./icons";
 
 const NAV = [
-  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "research", label: "Research" },
   { id: "experience", label: "Experience" },
-  { id: "map", label: "Map" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -18,7 +18,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [spied, setActive] = useState("");
-  const active = pathname === "/" ? spied : pathname.startsWith("/projects") ? "work" : "";
+  const active = pathname === "/" ? spied : pathname.startsWith("/projects") ? "projects" : "";
 
   // Scroll spy on the home page only.
   useEffect(() => {

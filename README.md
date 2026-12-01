@@ -28,7 +28,7 @@ Playwright needs Chromium once: `npx playwright install chromium`. Screenshots f
 | What | Where |
 | --- | --- |
 | Name, links, about text, experience, research, education, skills | `src/data/profile.ts` |
-| Projects (cards, `/projects`, case studies, technical map) | `src/data/projects.ts`: add one object |
+| Projects (cards, `/projects`, case studies, technical map) | `src/data/projects.ts`: add one object. `plain` and `facts` are the card text for non-technical readers |
 | Resume | Replace `public/Minh_Nguyen_Resume.pdf` (or change `profile.resume`) |
 | Project images | `public/projects/`, referenced by `thumbnail` |
 | Colours, type scale | `src/app/globals.css` (`@theme`) |

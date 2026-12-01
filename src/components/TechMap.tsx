@@ -75,13 +75,10 @@ export function TechMap() {
     return () => ro.disconnect();
   }, [measure]);
 
-  const colTitles = ["Disciplines", "Projects", "Technologies"];
+  const colTitles = ["Areas", "Projects", "Technologies"];
 
   return (
     <div>
-      <p className="mb-8 max-w-2xl text-haze">
-        Select any discipline, project or technology to see what it connects to. Every link comes from the project list on this site.
-      </p>
       <div ref={wrap} className="relative" onMouseLeave={() => setActive(null)}>
         {size.wide && (
           <svg className="pointer-events-none absolute inset-0" width={size.w} height={size.h} aria-hidden>

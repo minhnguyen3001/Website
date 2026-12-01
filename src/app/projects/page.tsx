@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectFilter } from "@/components/ProjectFilter";
-import { profile } from "@/data/profile";
+import { Section } from "@/components/Section";
+import { TechMap } from "@/components/TechMap";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -10,19 +11,13 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-[90rem] px-5 pb-28 pt-36 sm:px-8 lg:px-12">
-      <h1 className="text-5xl font-semibold tracking-[-0.03em] text-ink md:text-7xl">Projects</h1>
-      <p className="mt-6 max-w-2xl text-lg text-haze">
-        Everything worth showing, from research to a city simulator. Projects marked &ldquo;No public repository&rdquo; are on my resume but
-        not on GitHub. More experiments live on{" "}
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link text-ink">
-          my GitHub profile
-        </a>
-        .
-      </p>
-      <div className="mt-16">
+    <div className="pt-16">
+      <Section id="all" title="All projects" intro="Click a project for the full details. Filter by area to narrow the list.">
         <ProjectFilter />
-      </div>
+      </Section>
+      <Section id="map" title="How they connect" intro="Select any area, project or technology to see what it links to.">
+        <TechMap />
+      </Section>
     </div>
   );
 }

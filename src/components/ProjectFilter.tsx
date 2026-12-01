@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { categories, projects, type Category } from "@/data/projects";
-import { ProjectRow } from "./ProjectRow";
+import { ProjectGrid } from "./ProjectCard";
 
 export function ProjectFilter() {
   const [cat, setCat] = useState<Category | "All">("All");
@@ -10,7 +10,7 @@ export function ProjectFilter() {
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects by category" className="mb-12 flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
         {(["All", ...categories] as const).map((c) => (
           <button
             key={c}
@@ -28,9 +28,7 @@ export function ProjectFilter() {
       <p className="sr-only" aria-live="polite">
         {shown.length} projects shown
       </p>
-      {shown.map((p) => (
-        <ProjectRow key={p.slug} p={p} />
-      ))}
+      <ProjectGrid items={shown} />
     </div>
   );
 }
