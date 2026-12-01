@@ -53,7 +53,7 @@ export function Facts({ p }: { p: Project }) {
                 <th scope="row" className="py-1.5 pr-3 text-left font-normal text-haze">
                   {k}
                 </th>
-                <td className="py-1.5 text-right text-ink">{v}</td>
+                <td className="whitespace-nowrap py-1.5 text-right text-ink">{v}</td>
               </tr>
             ))}
           </tbody>
