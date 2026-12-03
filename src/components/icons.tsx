@@ -35,8 +35,9 @@ export const DownloadIcon = (p: P) => <Stroke {...p} d="M12 3.5v12M7 10.5l5 5 5-
 export const ExternalIcon = (p: P) => <Stroke {...p} d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />;
 export const MenuIcon = (p: P) => <Stroke {...p} d="M4 7h16M4 12h16M4 17h16" />;
 export const CloseIcon = (p: P) => <Stroke {...p} d="M6 6l12 12M18 6 6 18" />;
-export const CopyIcon = (p: P) => <Stroke {...p} d="M9 9h11v11H9zM5 15H4V4h11v1" />;
-export const CheckIcon = (p: P) => <Stroke {...p} d="M5 12.5l4.5 4.5L19 7" />;
+export const FileIcon = (p: P) => <Stroke {...p} d="M6 2.5h8.5l4 4v15H6zM14.5 2.5v4h4M9 12.5h6M9 16h6" />;
+export const ArrowLeftIcon = (p: P) => <Stroke {...p} d="M19 12H5M11 6l-6 6 6 6" />;
+export const ArrowRightIcon = (p: P) => <Stroke {...p} d="M5 12h14M13 6l6 6-6 6" />;
 
 // Small red "PDF" document mark for document buttons.
 export const PdfIcon = ({ className }: P) => (

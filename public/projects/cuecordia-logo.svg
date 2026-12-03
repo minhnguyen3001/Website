@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cuecordia mark (from the project's logo-dark.svg): speech, pointing and gaze cues meeting in one decision -->
+  <rect width="64" height="64" rx="15" fill="#151b2b"/>
+  <g transform="translate(6.6 6.4) scale(0.8)">
+    <g fill="none" stroke-width="7" stroke-linecap="round">
+      <path d="M8 13 C 27 13, 31 32, 50 32" stroke="#C08CC4"/>
+      <path d="M8 32 H 50" stroke="#52BDBD"/>
+      <path d="M8 51 C 27 51, 31 32, 50 32" stroke="#8C99E0"/>
+    </g>
+    <circle cx="51" cy="32" r="8" fill="#ECEEE9"/>
+  </g>
+</svg>

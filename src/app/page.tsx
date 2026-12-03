@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
+import { FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
+import { ResumeLink } from "@/components/ResumeLink";
 import { OpenProjectButton, ProjectGrid } from "@/components/ProjectCard";
 import { Section, Tags } from "@/components/Section";
 import { asset, siteUrl } from "@/lib/site";
@@ -57,19 +58,21 @@ export default function Home() {
       {/* Intro: photo, name, links */}
       <section className="mx-auto max-w-[68rem] px-6 pb-12 pt-28 sm:px-10 md:pb-16 md:pt-32 lg:px-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
-          <Image
-            src={asset("/minh-nguyen.jpg")}
-            alt={`${profile.name}, computer science student at DePaul University`}
-            width={400}
-            height={400}
-            priority
-            className="size-32 shrink-0 rounded-full object-cover ring-1 ring-rule ring-offset-4 ring-offset-night md:size-44"
-          />
+          <div className="portrait-ring rise relative isolate shrink-0 rounded-full p-[6px]">
+            <Image
+              src={asset("/minh-nguyen.jpg")}
+              alt={`${profile.name}, computer science student at DePaul University`}
+              width={400}
+              height={400}
+              priority
+              className="size-32 rounded-full object-cover ring-[3px] ring-night md:size-44"
+            />
+          </div>
           <div>
             <h1 className="bg-gradient-to-r from-sodium to-glow bg-clip-text pb-2 text-5xl font-semibold tracking-[-0.03em] text-transparent md:text-6xl">
               {profile.name}
             </h1>
-            <ul className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <ul className="rise mt-6 flex flex-wrap items-center gap-x-7 gap-y-3" style={{ "--d": "140ms" } as React.CSSProperties}>
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
                   <LinkedInIcon className="size-5" /> LinkedIn
@@ -86,9 +89,9 @@ export default function Home() {
                 </a>
               </li>
               <li>
-                <a href={profile.resume} download className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
-                  <DownloadIcon className="size-5" /> Resume
-                </a>
+                <ResumeLink className="inline-flex items-center gap-2.5 text-sodium transition-colors hover:text-ink">
+                  <FileIcon className="size-5" /> Resume
+                </ResumeLink>
               </li>
             </ul>
           </div>
@@ -105,7 +108,7 @@ export default function Home() {
       <Section id="research" title="Research">
         <div className="grid gap-4 lg:grid-cols-2">
           {research.map((r) => (
-            <article key={r.title} className="flex flex-col rounded-xl border border-rule p-5 text-[0.95rem] leading-relaxed">
+            <article key={r.title} className="spotlight flex flex-col rounded-xl border border-rule bg-deep/40 p-5 text-[0.95rem] leading-relaxed">
               <p className="text-sm text-haze">{r.dates}</p>
               <h3 className="mt-2 text-xl font-semibold leading-snug text-ink">{r.title}</h3>
               <p className="mt-1 text-sm text-haze">{r.program}</p>
@@ -163,7 +166,7 @@ export default function Home() {
       </Section>
 
       <Section id="education" title="Education">
-        <article className="rounded-xl border border-rule p-5 text-[0.95rem] leading-relaxed sm:p-6">
+        <article className="spotlight rounded-xl border border-rule bg-deep/40 p-5 text-[0.95rem] leading-relaxed sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 className="text-lg font-semibold text-ink">{education.school}</h3>
             <p className="text-haze">{education.graduation}</p>
@@ -197,7 +200,7 @@ export default function Home() {
       <Section id="skills" title="Skills">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((s) => (
-            <div key={s.group} className="rounded-xl border border-rule p-5">
+            <div key={s.group} className="spotlight rounded-xl border border-rule bg-deep/40 p-5">
               <h3 className="text-[0.95rem] font-medium text-ink">{s.group}</h3>
               <Tags items={s.items} className="mt-3" />
             </div>

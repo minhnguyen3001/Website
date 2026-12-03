@@ -51,6 +51,75 @@ const gh = (repo: string) => `https://github.com/minhnguyen3001/${repo}`;
 
 export const projects: Project[] = [
   {
+    slug: "cuecordia",
+    icon: "agent",
+    logo: asset("/projects/cuecordia-logo.svg"),
+    plain:
+      "Tell a simulated home robot where to go by talking, pointing and looking. It combines all three, drives when it's sure, and asks you when your words and gestures disagree. Try it free in your browser.",
+    facts: {
+      title: "What it does",
+      list: [
+        "Understands what you say, where you point and where you look",
+        "Drives when your cues agree, asks when they don't",
+        "Navigates a simulated home with ROS 2 and Nav2",
+      ],
+    },
+    tags: ["ROS 2", "Nav2", "Python", "MediaPipe", "Sensor fusion"],
+    title: "Cuecordia",
+    tagline: "A home robot that acts when your words, pointing and gaze agree",
+    summary:
+      "A simulated home robot that understands what you say, where you point and where you look. Each cue becomes a probability over the house's nine places, weighted by how reliably it was sensed. The robot then goes, asks a clarifying question or declines, and drives with ROS 2 Nav2 in Gazebo.",
+    year: "2026",
+    status: "Live demo, in active development",
+    categories: ["Robotics & Intelligent Systems", "AI & Machine Learning", "Software Engineering"],
+    featured: true,
+    tech: ["Python", "ROS 2 Jazzy", "Nav2", "SLAM Toolbox", "Gazebo Harmonic", "NumPy", "MediaPipe", "JavaScript", "Web Speech API", "Docker", "pytest"],
+    repo: gh("Cuecordia"),
+    demo: "https://minhnguyen3001.github.io/Cuecordia/",
+    media: {
+      src: asset("/projects/cuecordia.jpg"),
+      video: asset("/projects/cuecordia.webm"),
+      width: 880,
+      height: 562,
+      alt: "Animated demo of Cuecordia: a floor plan where the robot heads to a table the user points at, then asks which table was meant",
+      caption:
+        "Recorded from the live demo: “go to the nearest table” leaves the robot unsure, pointing makes it go, and saying “west” while pointing east makes it ask which one.",
+    },
+    study: {
+      problem:
+        "A home robot told “go over there” has to combine words, gestures and gaze that are each noisy and sometimes contradict each other. Acting on a wrong guess is worse than asking. Cuecordia decides when to act and when to ask.",
+      approach: [
+        "Each cue becomes a probability for each of the nine places in the house. A place named in speech gets 90%; pointing and gaze score places by their angle from the pointing line (Gaussian, σ 15° and 30°).",
+        "Fusion weights each cue by how reliably it was sensed (speech 1, pointing 1, gaze 0.5), then applies rules in order: stop words win, a words-versus-pointing conflict triggers a question, and the robot only goes when the best place is at least 70% likely and 30 points ahead of the next.",
+        "All decision logic is a plain Python package with no ROS, so it tests in under a second. ROS 2 nodes wrap it, and the website runs a JavaScript port checked against the Python on 682 shared test cases.",
+        "Navigation uses Nav2 with AMCL on a known map, or SLAM Toolbox mapping live, in a Gazebo Harmonic home with moving pedestrians, all inside one Docker image.",
+      ],
+      architecture: {
+        flow: ["Speech, pointing, gaze", "Per-cue probabilities", "Confidence-weighted fusion", "Go / Ask / Won't act", "Nav2 drives the Gazebo robot"],
+        notes: [
+          "Every threshold lives in one config file shared by the Python library, the ROS nodes and the website.",
+          "Each observation carries availability and confidence, so fusion always knows what is missing and how much to trust the rest.",
+          "Navigation is scored on Gazebo's ground-truth pose, because in an early run Nav2 reported success 8.1 m from the goal.",
+        ],
+      },
+      contributions: [
+        "Sole author of the repository (all commits).",
+        "Perception and fusion library, ROS 2 packages (robot description, world, navigation, perception), the interactive website and its JavaScript port, the Docker environment, tests and experiments.",
+      ],
+      results: [
+        "Live interactive demo on GitHub Pages: type or speak an instruction, choose a hand gesture and gaze, or turn on your webcam (MediaPipe hand and face landmarks run in the browser).",
+        "Nav2 tour of all nine places on the known map: 9 of 9 reached in two runs, 0 collisions. With live SLAM mapping: 9 of 9 and 7 of 9.",
+        "SLAM map precision 0.989 against the ground-truth map after one tour.",
+        "pytest suites for perception, fusion and navigation metrics, plus JavaScript parity tests over 682 shared cases; the site's deploy fails if the port drifts from the Python.",
+      ],
+      caveats: [
+        "Simulation only: pedestrians are moving boxes, and gesture and gaze data are synthetic.",
+        "Intent-recognition accuracy (does fusion beat single cues?) is the next study and is not measured yet. Navigation runs are few, one or two per condition.",
+        "With pedestrians that don't step aside, the robot got boxed in and reached 1 of 9 places.",
+      ],
+    },
+  },
+  {
     slug: "ptah",
     icon: "city",
     logo: asset("/projects/ptah-logo.svg"),

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Spotlight } from "@/components/Spotlight";
 import { themeScript } from "@/components/ThemeToggle";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { profile } from "@/data/profile";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-dvh flex-col bg-night">
         <SiteHeader />
+        <Spotlight />
         <main id="main" className="flex-1">
           {children}
         </main>

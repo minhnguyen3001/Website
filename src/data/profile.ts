@@ -161,22 +161,25 @@ export const education = {
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "TypeScript", "Java", "SQL", "R", "Scala", "C", "Assembly"] },
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "R", "Scala", "C", "Assembly"] },
   {
     group: "Artificial intelligence and machine learning",
     items: ["scikit-learn", "Large language models", "BERT", "Random forests", "K-means and PCA", "Model Context Protocol"],
   },
   {
-    group: "Data science and statistics",
-    items: ["pandas", "NumPy", "Regression modelling", "ANOVA", "SAS", "Jupyter"],
+    group: "Robotics and computer vision",
+    items: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "MediaPipe", "Probabilistic sensor fusion"],
   },
-  { group: "Visualization", items: ["Matplotlib", "Plotly", "VTK", "trame", "three.js / WebGL"] },
+  {
+    group: "Data science and visualization",
+    items: ["pandas", "NumPy", "Regression modelling", "ANOVA", "SAS", "Jupyter", "Matplotlib", "Plotly", "VTK", "trame", "three.js / WebGL"],
+  },
   {
     group: "Software engineering",
-    items: ["Django", "Django REST Framework", "JWT auth", "React", "Vite", "Web Workers", "Playwright"],
+    items: ["Django", "Django REST Framework", "JWT auth", "React", "Vite", "Web Workers", "Playwright", "pytest"],
   },
   {
     group: "Databases and tools",
-    items: ["SQLite", "MongoDB", "Git and GitHub", "GitHub Actions", "Linux", "UTM", "Raspberry Pi", "Excel"],
+    items: ["SQLite", "MongoDB", "Docker", "Git and GitHub", "GitHub Actions", "Linux", "UTM", "Raspberry Pi", "Excel"],
   },
 ];

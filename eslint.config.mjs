@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
+    ".pages/**", // Playwright serves the static export from here
     "build/**",
     "next-env.d.ts",
   ]),

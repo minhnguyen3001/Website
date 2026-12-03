@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { profile } from "../src/data/profile";
-import { categories, projects } from "../src/data/projects";
+import { categories, getProject, projects } from "../src/data/projects";
 
 const studies = projects.filter((p) => p.study);
 const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024;
@@ -80,13 +80,36 @@ test("social links point at the right profiles and open safely", async ({ page }
   }
 });
 
-test("resume is served as a PDF and the button downloads it", async ({ page, request }) => {
+test("resume opens on the page or in a new tab, never as a download", async ({ page, request }) => {
   const res = await request.get(profile.resume);
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("application/pdf");
+
   await page.goto("./");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("main").getByRole("link", { name: "Resume", exact: true }).click()]);
-  expect(download.suggestedFilename()).toBe("Minh_Nguyen_Resume.pdf");
+  let downloaded = false;
+  page.on("download", () => (downloaded = true));
+  const link = page.locator("main").getByRole("link", { name: "Resume", exact: true });
+  await expect(link).toHaveAttribute("href", profile.resume);
+  await expect(link).not.toHaveAttribute("download");
+
+  if (await page.evaluate(() => navigator.pdfViewerEnabled)) {
+    // Browsers with a built-in PDF viewer (desktop Chrome, Edge, Firefox, Safari): a window on the page.
+    await link.click();
+    const dialog = page.getByRole("dialog", { name: "Resume" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("iframe")).toHaveAttribute("src", `${profile.resume}#view=FitH`);
+    await expect(dialog.getByRole("link", { name: "Download" })).toHaveAttribute("download", "");
+    await page.waitForTimeout(800); // give the viewer time to load; a download would fire here
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    expect(downloaded).toBe(false);
+  } else {
+    // No viewer inside the page (e.g. Android Chrome): the PDF opens in a new tab, where modern mobile
+    // browsers display it. (This test browser has no PDF viewer at all, so it saves the file instead.)
+    const [popup] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+    expect(popup).toBeTruthy();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
 });
 
 test("navigation moves between sections and pages", async ({ page }) => {
@@ -119,18 +142,24 @@ test("clicking a project card opens its details in a window", async ({ page }) =
   await page.goto("./");
   const card = page.locator("#projects article").first();
   await card.click({ position: { x: 40, y: 220 } });
-  const dialog = page.getByRole("dialog", { name: "Ptah" });
-  await expect(dialog).toBeVisible();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toHaveAccessibleName(projects[0].title);
   await expect(page).toHaveURL(/\/$/);
   await expect(dialog.getByRole("heading", { name: "At a glance" })).toBeVisible();
   await expect(dialog.locator("video")).toHaveAttribute("src", projects[0].media!.video!);
+
+  // Browse without closing: Next button, then the ← key back.
+  await dialog.getByRole("button", { name: projects[1].title }).click();
+  await expect(dialog).toHaveAccessibleName(projects[1].title);
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog).toHaveAccessibleName(projects[0].title);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
   await page.getByRole("button", { name: "Project details" }).first().click();
   const research = page.getByRole("dialog", { name: "Health-worker notes and ER readmissions" });
   await expect(research.getByRole("img", { name: /Research poster/ })).toBeVisible();
-  await expect(research.getByRole("link", { name: "Poster", exact: true })).toHaveAttribute("href", projects[1].documents![0].href);
+  await expect(research.getByRole("link", { name: "Poster", exact: true })).toHaveAttribute("href", getProject("chw-readmission")!.documents![0].href);
   await research.getByRole("button", { name: "Close project details" }).click();
   await expect(research).toBeHidden();
 });

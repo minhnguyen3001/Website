@@ -7,16 +7,31 @@ export const themeScript = `try{if(localStorage.getItem("theme")==="light")docum
 
 // Icons swap via the `light:` CSS variant, so the button needs no React state (and no hydration mismatch).
 export function ThemeToggle() {
-  const toggle = () => {
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
     const next = root.dataset.theme === "light" ? "dark" : "light";
-    if (next === "light") root.dataset.theme = "light";
-    else delete root.dataset.theme;
+    const apply = () => {
+      if (next === "light") root.dataset.theme = "light";
+      else delete root.dataset.theme;
+    };
     try {
       localStorage.setItem("theme", next);
     } catch {
       // Private mode: the switch still works for this visit.
     }
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+
+    // The new theme grows out of the button as a circle.
+    const b = e.currentTarget.getBoundingClientRect();
+    const x = b.left + b.width / 2;
+    const y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 480, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      ),
+    );
   };
 
   return (

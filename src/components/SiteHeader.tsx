@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
+import { ResumeLink } from "./ResumeLink";
 import { ThemeToggle } from "./ThemeToggle";
 import {
   CloseIcon,
@@ -78,6 +79,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-rule/60 bg-night/80 backdrop-blur-md">
+      <div aria-hidden className="scroll-progress pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-gradient-to-r from-sodium to-glow" />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-deep focus:px-3 focus:py-2"
@@ -121,13 +123,9 @@ export function SiteHeader() {
             >
               <LinkedInIcon />
             </a>
-            <a
-              href={profile.resume}
-              download
-              className="rounded-full border border-rule px-4 py-1.5 text-[0.9rem] text-ink transition-colors hover:border-sodium hover:text-sodium"
-            >
+            <ResumeLink className="rounded-full border border-rule px-4 py-1.5 text-[0.9rem] text-ink transition-colors hover:border-sodium hover:text-sodium">
               Resume
-            </a>
+            </ResumeLink>
           </div>
           <ThemeToggle />
 
@@ -169,9 +167,7 @@ export function SiteHeader() {
             >
               <LinkedInIcon /> LinkedIn
             </a>
-            <a href={profile.resume} download className="text-sodium">
-              Download resume (PDF)
-            </a>
+            <ResumeLink className="text-sodium">View resume (PDF)</ResumeLink>
           </div>
         </div>
       )}

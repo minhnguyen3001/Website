@@ -6,6 +6,8 @@ import { categories, projects } from "@/data/projects";
 // Key technologies shown on the map, each matched against project.tech entries.
 const TECH: [label: string, matches: string[]][] = [
   ["Python", ["Python"]],
+  ["ROS 2 and Nav2", ["ROS 2 Jazzy", "Nav2"]],
+  ["MediaPipe", ["MediaPipe"]],
   ["TypeScript", ["TypeScript"]],
   ["R", ["R"]],
   ["Java", ["Java"]],
