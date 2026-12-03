@@ -1,8 +1,8 @@
 # Minh Nguyen: personal portfolio
 
-**Live site: https://minhnguyen3001.github.io/Website/**
+**Live site: https://minhnguyen3001.github.io/**
 
-[![Deploy to GitHub Pages](https://github.com/minhnguyen3001/Website/actions/workflows/pages.yml/badge.svg)](https://github.com/minhnguyen3001/Website/actions/workflows/pages.yml)
+[![Deploy to GitHub Pages](https://github.com/minhnguyen3001/minhnguyen3001.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/minhnguyen3001/minhnguyen3001.github.io/actions/workflows/pages.yml)
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -34,7 +34,7 @@ npm install
 npm run dev          # http://localhost:3000
 npm run build        # production build
 npm run lint
-npx playwright test  # builds the Pages export under /Website/, serves it on :3100, runs desktop + mobile suites
+npx playwright test  # builds the Pages export, serves it on :3100, runs desktop + mobile suites
 ```
 
 Playwright needs Chromium once: `npx playwright install chromium`. Screenshots from the viewport sweep land in `e2e/screenshots/` (git-ignored).
@@ -54,7 +54,7 @@ A project with a `study` field gets a case-study page at `/projects/<slug>`; wit
 
 ## Deploy (GitHub Pages)
 
-The site is a static export (`out/`). `.github/workflows/pages.yml` builds and publishes it on every push to `main`, at https://minhnguyen3001.github.io/Website/.
+The site is a static export (`out/`). `.github/workflows/pages.yml` builds and publishes it on every push to `main`, at https://minhnguyen3001.github.io/.
 
 One-time setup in the repository: **Settings → Pages → Source: GitHub Actions**. GitHub Pages on a free account needs the repository to be public.
 
@@ -62,8 +62,7 @@ The build reads two variables (already set in the workflow):
 
 | Variable | Value | Why |
 | --- | --- | --- |
-| `NEXT_PUBLIC_BASE_PATH` | `/Website` | The site lives under `/<repo>/`. Use `asset()` from `src/lib/site.ts` for any plain `<a>`, `<img>` or `<video>` path. |
-| `NEXT_PUBLIC_SITE_URL` | `https://minhnguyen3001.github.io/Website` | Absolute URLs for Open Graph, canonical links and the sitemap. |
+| `NEXT_PUBLIC_SITE_URL` | `https://minhnguyen3001.github.io` | Absolute URLs for Open Graph, canonical links and the sitemap. |
 
 ## Documents (LaTeX)
 

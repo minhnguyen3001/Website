@@ -18,9 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Project site: served from https://minhnguyen3001.github.io/Website/
-      NEXT_PUBLIC_BASE_PATH: /Website
-      NEXT_PUBLIC_SITE_URL: https://minhnguyen3001.github.io/Website
+      # User site (repo minhnguyen3001.github.io): served from the domain root, so no base path.
+      NEXT_PUBLIC_SITE_URL: https://minhnguyen3001.github.io
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

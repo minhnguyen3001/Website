@@ -58,7 +58,6 @@ next-env.d.ts
 /latex/**/*.pdf
 /latex/sp500/report.tex
 /latex/sp500/figure/
-/.pages/
 
 # Private working notes (kept locally, not published)
 /HANDOFF.md

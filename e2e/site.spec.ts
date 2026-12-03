@@ -186,7 +186,7 @@ for (const width of [390, 768, 1280, 1680]) {
 }
 
 // ---------- SEO ----------
-const SITE = "https://minhnguyen3001.github.io/Website"; // canonical host the Pages build is configured for
+const SITE = "https://minhnguyen3001.github.io"; // canonical host the Pages build is configured for
 const seoPages = ["./", "projects/", ...studies.map((p) => `projects/${p.slug}/`)];
 
 test("every page has title, description, one h1, self canonical and no noindex", async ({ page }, info) => {

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Fully static site, exported to out/ and served by GitHub Pages.
-// NEXT_PUBLIC_BASE_PATH is "/Website" in the Pages build (a project site lives under /<repo>/).
+// Served from the domain root (user site). NEXT_PUBLIC_BASE_PATH only matters if it ever moves to /<repo>/.
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true, // /projects/ptah/ -> projects/ptah/index.html, which any static host serves
